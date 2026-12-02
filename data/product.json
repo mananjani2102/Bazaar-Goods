@@ -1,0 +1,347 @@
+[
+  {
+    "sourceId": "ELEC-MOB-001",
+    "name": "Nord CE4 Lite 5G Smartphone",
+    "description": "6.67-inch AMOLED display with 120Hz refresh rate, 128GB internal storage, 8GB RAM, and 5500mAh battery with fast charging support.",
+    "price": 19999,
+    "stock": 18,
+    "category": "Electronics",
+    "subCategory": "Mobile",
+    "brand": "OnePlus",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Super Silver", "Mega Blue"] },
+      { "name": "Storage", "options": ["128GB", "256GB"] }
+    ]
+  },
+  {
+    "sourceId": "ELEC-MOB-002",
+    "name": "Redmi Note 13 5G Smartphone",
+    "description": "Slim 5G smartphone featuring a 108MP main camera, 6.67-inch FHD+ AMOLED screen, and 5000mAh battery for all-day use.",
+    "price": 16999,
+    "stock": 24,
+    "category": "Electronics",
+    "subCategory": "Mobile",
+    "brand": "Xiaomi",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Graphite Black", "Arctic White"] },
+      { "name": "Storage", "options": ["128GB", "256GB"] }
+    ]
+  },
+  {
+    "sourceId": "ELEC-MOB-003",
+    "name": "MagSafe Matte Protective Phone Case",
+    "description": "Polycarbonate back with flexible TPU bumper, raised camera lip, and built-in magnetic ring for compatible wireless chargers.",
+    "price": 899,
+    "stock": 4,
+    "category": "Electronics",
+    "subCategory": "Mobile",
+    "brand": "Spigen",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Matte Black", "Slate Grey"] }
+    ]
+  },
+  {
+    "sourceId": "ELEC-AUD-001",
+    "name": "Rockerz 450 Wireless On-Ear Headphones",
+    "description": "40mm dynamic drivers with Bluetooth 5.0 connectivity, padded earcups, and up to 15 hours of playback on a single charge.",
+    "price": 1499,
+    "stock": 32,
+    "category": "Electronics",
+    "subCategory": "Audio",
+    "brand": "boAt",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Luscious Black", "Aqua Blue", "Beige"] }
+    ]
+  },
+  {
+    "sourceId": "ELEC-AUD-002",
+    "name": "Buds VS104 Truly Wireless Earbuds",
+    "description": "In-ear wireless earbuds with quad-mic environmental noise cancellation, USB-C fast charging case, and IPX5 splash resistance.",
+    "price": 1299,
+    "stock": 15,
+    "category": "Electronics",
+    "subCategory": "Audio",
+    "brand": "Noise",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Charcoal Black", "Mint Green", "Snow White"] }
+    ]
+  },
+  {
+    "sourceId": "ELEC-AUD-003",
+    "name": "Stone 650 Portable Bluetooth Speaker",
+    "description": "10W stereo output speaker with rugged fabric grille, auxiliary input, microSD slot, and 1800mAh rechargeable battery.",
+    "price": 1999,
+    "stock": 0,
+    "category": "Electronics",
+    "subCategory": "Audio",
+    "brand": "boAt",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Black", "Slate Blue"] }
+    ]
+  },
+  {
+    "sourceId": "HOME-APP-001",
+    "name": "PKOSS 1.5L Stainless Steel Electric Kettle",
+    "description": "1500W concealed heating element with automatic shut-off, 360-degree swivel base, and cool-touch plastic handle.",
+    "price": 749,
+    "stock": 40,
+    "category": "Home & Kitchen",
+    "subCategory": "Appliances",
+    "brand": "Prestige",
+    "images": [],
+    "variants": [
+      { "name": "Capacity", "options": ["1.5 Litre"] }
+    ]
+  },
+  {
+    "sourceId": "HOME-APP-002",
+    "name": "HL7756/00 750W Mixer Grinder",
+    "description": "750W copper motor with three stainless steel jars, leak-proof lids, and three speed settings with pulse control.",
+    "price": 3699,
+    "stock": 11,
+    "category": "Home & Kitchen",
+    "subCategory": "Appliances",
+    "brand": "Philips",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Black"] }
+    ]
+  },
+  {
+    "sourceId": "HOME-APP-003",
+    "name": "GC1905 1440W Steam Iron",
+    "description": "Non-stick soleplate with 180ml water tank, continuous steam output, and pointed tip for collars and button plackets.",
+    "price": 1599,
+    "stock": 3,
+    "category": "Home & Kitchen",
+    "subCategory": "Appliances",
+    "brand": "Philips",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["White & Blue", "White & Grey"] }
+    ]
+  },
+  {
+    "sourceId": "HOME-CKW-001",
+    "name": "Omega Deluxe Granite 3-Piece Cookware Set",
+    "description": "Includes 240mm fry pan, 240mm omni tawa, and 240mm kadai with glass lid. Induction and gas stove compatible.",
+    "price": 2299,
+    "stock": 14,
+    "category": "Home & Kitchen",
+    "subCategory": "Cookware",
+    "brand": "Prestige",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Black", "Brick Red"] }
+    ]
+  },
+  {
+    "sourceId": "HOME-CKW-002",
+    "name": "Thermosteel Flip Lid Flask 1000ml",
+    "description": "Double-walled 18/8 stainless steel vacuum flask designed to keep beverages hot or cold for up to 24 hours.",
+    "price": 1049,
+    "stock": 28,
+    "category": "Home & Kitchen",
+    "subCategory": "Cookware",
+    "brand": "Milton",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Silver", "Matte Black"] },
+      { "name": "Capacity", "options": ["750ml", "1000ml"] }
+    ]
+  },
+  {
+    "sourceId": "HOME-CKW-003",
+    "name": "Borosilicate Glass Mixing Bowl Set of 3",
+    "description": "Microwave, oven, and freezer safe borosilicate glass bowls in 500ml, 900ml, and 1300ml capacities for prep and serving.",
+    "price": 849,
+    "stock": 21,
+    "category": "Home & Kitchen",
+    "subCategory": "Cookware",
+    "brand": "Borosil",
+    "images": [],
+    "variants": [
+      { "name": "Set", "options": ["3 Bowls (500ml, 900ml, 1300ml)"] }
+    ]
+  },
+  {
+    "sourceId": "APPR-SHT-001",
+    "name": "Regular Fit Cotton Oxford Shirt",
+    "description": "100% combed cotton Oxford weave shirt with button-down collar, single chest pocket, and rounded hem.",
+    "price": 1499,
+    "stock": 26,
+    "category": "Apparel",
+    "subCategory": "Shirts",
+    "brand": "Allen Solly",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["White", "Sky Blue", "Olive"] },
+      { "name": "Size", "options": ["S", "M", "L", "XL"] }
+    ]
+  },
+  {
+    "sourceId": "APPR-SHT-002",
+    "name": "Handloom Cotton Mandarin Collar Kurta Shirt",
+    "description": "Breathable mid-weight handloom cotton short kurta with mandarin collar, wooden buttons, and side slits.",
+    "price": 1299,
+    "stock": 19,
+    "category": "Apparel",
+    "subCategory": "Shirts",
+    "brand": "Fabindia",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Off White", "Charcoal", "Terracotta"] },
+      { "name": "Size", "options": ["S", "M", "L", "XL"] }
+    ]
+  },
+  {
+    "sourceId": "APPR-SHT-003",
+    "name": "Slim Fit Linen Blend Casual Shirt",
+    "description": "55% linen and 45% cotton blend shirt for warm weather wear, featuring spread collar and adjustable cuffs.",
+    "price": 1799,
+    "stock": 5,
+    "category": "Apparel",
+    "subCategory": "Shirts",
+    "brand": "Allen Solly",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Sand", "Navy"] },
+      { "name": "Size", "options": ["M", "L", "XL"] }
+    ]
+  },
+  {
+    "sourceId": "APPR-FTW-001",
+    "name": "Mesh Daily Walking Sneakers",
+    "description": "Breathable engineered mesh upper with cushioned EVA midsole and textured rubber outsole for daily walking.",
+    "price": 1899,
+    "stock": 22,
+    "category": "Apparel",
+    "subCategory": "Footwear",
+    "brand": "Bata",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Black", "Grey"] },
+      { "name": "Size", "options": ["UK 7", "UK 8", "UK 9", "UK 10"] }
+    ]
+  },
+  {
+    "sourceId": "APPR-FTW-002",
+    "name": "Nubuck Leather Lace-Up Boots",
+    "description": "Full-grain nubuck leather upper with padded collar, metal eyelets, and deep-lugged TPR sole for grip.",
+    "price": 3499,
+    "stock": 9,
+    "category": "Apparel",
+    "subCategory": "Footwear",
+    "brand": "Woodland",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Camel", "Olive Green"] },
+      { "name": "Size", "options": ["UK 7", "UK 8", "UK 9", "UK 10"] }
+    ]
+  },
+  {
+    "sourceId": "APPR-FTW-003",
+    "name": "Classic Leather Formal Derby Shoes",
+    "description": "Smooth synthetic-lined leather derby shoes with cushioned footbed and low-profile stacked heel.",
+    "price": 2499,
+    "stock": 4,
+    "category": "Apparel",
+    "subCategory": "Footwear",
+    "brand": "Bata",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Black", "Dark Brown"] },
+      { "name": "Size", "options": ["UK 7", "UK 8", "UK 9", "UK 10"] }
+    ]
+  },
+  {
+    "sourceId": "ACC-BAG-001",
+    "name": "32L Laptop Daypack with Rain Cover",
+    "description": "Water-resistant polyester backpack with padded 15.6-inch laptop sleeve, front organizer pocket, and detachable rain cover.",
+    "price": 1699,
+    "stock": 30,
+    "category": "Accessories",
+    "subCategory": "Bags",
+    "brand": "Wildcraft",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Black", "Navy Blue", "Grey"] }
+    ]
+  },
+  {
+    "sourceId": "ACC-BAG-002",
+    "name": "Brat 21L Casual Backpack",
+    "description": "Lightweight everyday backpack with two main compartments, side bottle holder, and padded shoulder straps.",
+    "price": 999,
+    "stock": 35,
+    "category": "Accessories",
+    "subCategory": "Bags",
+    "brand": "Skybags",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Charcoal", "Teal"] }
+    ]
+  },
+  {
+    "sourceId": "ACC-BAG-003",
+    "name": "Canvas Weekend Duffel Bag 45L",
+    "description": "Heavy-duty cotton canvas duffel with reinforced webbing handles, removable shoulder strap, and zippered shoe pocket.",
+    "price": 2199,
+    "stock": 12,
+    "category": "Accessories",
+    "subCategory": "Bags",
+    "brand": "Wildcraft",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Khaki", "Black"] }
+    ]
+  },
+  {
+    "sourceId": "ACC-WAT-001",
+    "name": "Karishma Analog Stainless Steel Watch",
+    "description": "Minimalist quartz analog wristwatch with 40mm dial, mineral glass crystal, and brushed stainless steel strap.",
+    "price": 2799,
+    "stock": 16,
+    "category": "Accessories",
+    "subCategory": "Watches",
+    "brand": "Titan",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Silver Dial", "Black Dial"] }
+    ]
+  },
+  {
+    "sourceId": "ACC-WAT-002",
+    "name": "Tees Analog Silicone Strap Watch",
+    "description": "Everyday casual quartz watch with 38mm round dial, water resistance up to 30m, and flexible silicone strap.",
+    "price": 995,
+    "stock": 25,
+    "category": "Accessories",
+    "subCategory": "Watches",
+    "brand": "Fastrack",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Black", "Olive"] }
+    ]
+  },
+  {
+    "sourceId": "ACC-WAT-003",
+    "name": "Neo Leather Strap Date Analog Watch",
+    "description": "Quartz analog timepiece with date window at 3 o'clock, brass case, and stitched genuine leather strap.",
+    "price": 3295,
+    "stock": 2,
+    "category": "Accessories",
+    "subCategory": "Watches",
+    "brand": "Titan",
+    "images": [],
+    "variants": [
+      { "name": "Color", "options": ["Brown Strap", "Black Strap"] }
+    ]
+  }
+]
