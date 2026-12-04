@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  /* Storefront: Warm Editorial D2C */
+  --bg-canvas: #FAF9F6;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3F1EC;
+  --bg-muted: #EAE7E0;
+  --border-subtle: #E6E3DB;
+  --border-strong: #CFCBC0;
+  --text-primary: #151513;
+  --text-secondary: #55534C;
+  --text-muted: #78756C;
+
+  /* Primary brand accent (Deep Forest) */
+  --accent: #1B4332;
+  --accent-hover: #133124;
+  --accent-active: #0D241A;
+  --accent-subtle: #EAF3EE;
+  --accent-subtle-border: #C4DDD0;
+  --accent-foreground: #FFFFFF;
+
+  /* Brand accent tokens preserved across storefront & badges */
+  --brand-accent: #1B4332;
+  --brand-accent-hover: #133124;
+  --brand-accent-subtle: #EAF3EE;
+  --brand-accent-border: #C4DDD0;
+
+  /* Secondary warm accent (real low-stock urgency only) */
+  --warm-accent: #9A5B0C;
+  --warm-accent-bg: #FDF6E8;
+  --warm-accent-border: #EED8A8;
+
+  /* Semantic status tokens */
+  --status-success-bg: #ECF5F0;
+  --status-success-text: #15573B;
+  --status-success-border: #C5E0D1;
+
+  --status-warning-bg: #FDF6E8;
+  --status-warning-text: #8A5209;
+  --status-warning-border: #EED8A8;
+
+  --status-danger-bg: #FCEEEE;
+  --status-danger-text: #9B2226;
+  --status-danger-border: #F0C4C6;
+
+  --status-info-bg: #EEF4FA;
+  --status-info-text: #1C4B76;
+  --status-info-border: #C4D8EC;
+
+  --status-neutral-bg: #F3F1EC;
+  --status-neutral-text: #494740;
+  --status-neutral-border: #DCD9D0;
+
+  /* Elevation & motion */
+  --shadow-card: 0 1px 2px rgba(21, 21, 19, 0.04);
+  --shadow-popover: 0 16px 40px rgba(21, 21, 19, 0.12);
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Backward-compatible aliases */
+  --bg-page: var(--bg-canvas);
+  --border-default: var(--border-subtle);
+}
+
+.admin-theme {
+  --bg-canvas: #F8FAFC;
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-muted: #E2E8F0;
+  --border-subtle: #E2E8F0;
+  --border-default: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --accent: #0F172A;
+  --accent-hover: #1E293B;
+  --accent-active: #020617;
+  --accent-subtle: #F1F5F9;
+  --accent-subtle-border: #CBD5E1;
+  --accent-foreground: #FFFFFF;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-popover: 0 16px 40px rgba(15, 23, 42, 0.12);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-background: var(--bg-surface);
+  --color-foreground: var(--text-primary);
+  --color-surface: var(--bg-subtle);
+  --color-muted: var(--bg-muted);
+  --color-border: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-secondary: var(--text-secondary);
+  --color-subtle-text: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-subtle-border: var(--accent-subtle-border);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-brand: var(--brand-accent);
+  --color-brand-hover: var(--brand-accent-hover);
+  --color-brand-subtle: var(--brand-accent-subtle);
+  --color-brand-border: var(--brand-accent-border);
+  --font-sans: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
