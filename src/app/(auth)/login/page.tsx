@@ -1,7 +1,10 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
+import {
+  AuthSplitShell,
+  AuthSplitSkeleton,
+} from '@/components/auth/AuthSplitShell';
 import { LoginForm } from '@/components/auth/LoginForm';
-import { Skeleton } from '@/components/ui/Skeleton';
 import { sanitizeCallbackUrl } from '@/lib/auth-helpers';
 
 export const metadata: Metadata = {
@@ -49,24 +52,14 @@ async function LoginContent({
   const initialError = mapAuthErrorMessage(getFirstParam(params.error));
 
   return (
-    <LoginForm
-      key={initialError ?? 'none'}
-      callbackUrl={callbackUrl}
-      registered={registered}
-      initialError={initialError}
-    />
-  );
-}
-
-function LoginFormSkeleton() {
-  return (
-    <div className="space-y-4 rounded-lg border border-border bg-background p-6">
-      <Skeleton className="h-6 w-32" />
-      <Skeleton className="h-4 w-64" />
-      <Skeleton className="h-10 w-full" />
-      <Skeleton className="h-10 w-full" />
-      <Skeleton className="h-10 w-full" />
-    </div>
+    <AuthSplitShell mode="login" callbackUrl={callbackUrl}>
+      <LoginForm
+        key={initialError ?? 'none'}
+        callbackUrl={callbackUrl}
+        registered={registered}
+        initialError={initialError}
+      />
+    </AuthSplitShell>
   );
 }
 
@@ -76,7 +69,7 @@ export default function LoginPage({
   searchParams: SearchParamsPromise;
 }) {
   return (
-    <Suspense fallback={<LoginFormSkeleton />}>
+    <Suspense fallback={<AuthSplitSkeleton />}>
       <LoginContent searchParams={searchParams} />
     </Suspense>
   );

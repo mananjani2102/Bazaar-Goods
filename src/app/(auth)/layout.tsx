@@ -1,8 +1,8 @@
 import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
+import { AuthSplitSkeleton } from '@/components/auth/AuthSplitShell';
 import { Footer } from '@/components/store/Footer';
 import { Navbar } from '@/components/store/Navbar';
-import { Skeleton } from '@/components/ui/Skeleton';
 import { getVerifiedSessionUser } from '@/lib/auth-helpers';
 
 async function GuestOnlyGuard({
@@ -18,31 +18,17 @@ async function GuestOnlyGuard({
   return <>{children}</>;
 }
 
-function AuthPageSkeleton() {
-  return (
-    <div className="space-y-4 rounded-lg border border-border bg-background p-6">
-      <Skeleton className="h-6 w-40" />
-      <Skeleton className="h-4 w-64" />
-      <div className="space-y-3 pt-2">
-        <Skeleton className="h-10 w-full" />
-        <Skeleton className="h-10 w-full" />
-        <Skeleton className="h-10 w-full" />
-      </div>
-    </div>
-  );
-}
-
 export default function AuthLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-screen flex-col bg-canvas text-foreground">
       <Navbar />
-      <main className="flex flex-1 items-center justify-center bg-surface px-4 py-12 sm:px-6">
-        <div className="w-full max-w-md">
-          <Suspense fallback={<AuthPageSkeleton />}>
+      <main className="flex-1 bg-[#FAF9F6]">
+        <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+          <Suspense fallback={<AuthSplitSkeleton />}>
             <GuestOnlyGuard>{children}</GuestOnlyGuard>
           </Suspense>
         </div>

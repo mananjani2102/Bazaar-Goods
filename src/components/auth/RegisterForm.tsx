@@ -6,15 +6,10 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { googleSignInAction, registerAction } from '@/actions/auth.actions';
+import { GoogleSignInSection } from '@/components/auth/GoogleSignInSection';
+import { PasswordInput } from '@/components/auth/PasswordInput';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { type RegisterInput, registerSchema } from '@/lib/validations/auth';
 
@@ -25,7 +20,9 @@ export interface RegisterFormProps {
 export function RegisterForm({ callbackUrl }: RegisterFormProps) {
   const router = useRouter();
   const [serverError, setServerError] = React.useState<string | undefined>();
+  const [isRedirecting, setIsRedirecting] = React.useState(false);
   const [isGooglePending, startGoogleTransition] = React.useTransition();
+  const submitLockRef = React.useRef(false);
 
   const {
     register,
@@ -42,45 +39,70 @@ export function RegisterForm({ callbackUrl }: RegisterFormProps) {
     },
   });
 
-  const isBusy = isSubmitting || isGooglePending;
+  const isBusy = isSubmitting || isRedirecting || isGooglePending;
 
   async function onSubmit(values: RegisterInput) {
-    setServerError(undefined);
-
-    const formData = new FormData();
-    formData.set('name', values.name);
-    formData.set('email', values.email);
-    formData.set('password', values.password);
-    formData.set('confirmPassword', values.confirmPassword);
-
-    const result = await registerAction(formData);
-
-    if (!result.success) {
-      if (result.fieldErrors) {
-        for (const [field, messages] of Object.entries(result.fieldErrors)) {
-          if (
-            (field === 'name' ||
-              field === 'email' ||
-              field === 'password' ||
-              field === 'confirmPassword') &&
-            messages.length > 0
-          ) {
-            setError(field, { message: messages[0] });
-          }
-        }
-      }
-      setServerError(result.message);
+    if (submitLockRef.current) {
       return;
     }
 
-    const params = new URLSearchParams({ registered: '1' });
-    if (callbackUrl !== '/') {
-      params.set('callbackUrl', callbackUrl);
+    submitLockRef.current = true;
+    setServerError(undefined);
+
+    try {
+      const formData = new FormData();
+      formData.set('name', values.name);
+      formData.set('email', values.email);
+      formData.set('password', values.password);
+      formData.set('confirmPassword', values.confirmPassword);
+
+      const result = await registerAction(formData);
+
+      if (!result.success) {
+        submitLockRef.current = false;
+        if (result.fieldErrors) {
+          for (const [field, messages] of Object.entries(result.fieldErrors)) {
+            if (
+              (field === 'name' ||
+                field === 'email' ||
+                field === 'password' ||
+                field === 'confirmPassword') &&
+              messages.length > 0
+            ) {
+              setError(field, { message: messages[0] });
+            }
+          }
+        }
+        setServerError(result.message);
+        return;
+      }
+
+      setIsRedirecting(true);
+      const params = new URLSearchParams({ registered: '1' });
+      if (callbackUrl !== '/') {
+        params.set('callbackUrl', callbackUrl);
+      }
+      router.push(`/login?${params.toString()}`);
+    } catch {
+      submitLockRef.current = false;
+      setServerError(
+        'Unable to create your account right now. Please try again.'
+      );
     }
-    router.push(`/login?${params.toString()}`);
+  }
+
+  function handleFormSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitLockRef.current) {
+      return;
+    }
+    void handleSubmit(onSubmit)(event);
   }
 
   function handleGoogleSignIn() {
+    if (isBusy) {
+      return;
+    }
     setServerError(undefined);
     startGoogleTransition(async () => {
       await googleSignInAction(callbackUrl);
@@ -93,125 +115,115 @@ export function RegisterForm({ callbackUrl }: RegisterFormProps) {
       : '/login';
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-xl">Create an account</CardTitle>
-        <CardDescription>
-          Register to save your cart, place Cash on Delivery orders, and track
-          deliveries.
-        </CardDescription>
-      </CardHeader>
-
-      <CardContent className="space-y-4">
-        {serverError ? (
-          <Alert variant="error" title="Registration failed">
-            {serverError}
-          </Alert>
-        ) : null}
-
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
-          <Input
-            label="Full name"
-            type="text"
-            autoComplete="name"
-            placeholder="Your full name"
-            required
-            disabled={isBusy}
-            error={errors.name?.message}
-            {...register('name')}
-          />
-
-          <Input
-            label="Email address"
-            type="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            required
-            disabled={isBusy}
-            error={errors.email?.message}
-            {...register('email')}
-          />
-
-          <Input
-            label="Password"
-            type="password"
-            autoComplete="new-password"
-            placeholder="At least 8 characters"
-            hint="Use 8 to 72 characters."
-            required
-            disabled={isBusy}
-            error={errors.password?.message}
-            {...register('password')}
-          />
-
-          <Input
-            label="Confirm password"
-            type="password"
-            autoComplete="new-password"
-            placeholder="Re-enter your password"
-            required
-            disabled={isBusy}
-            error={errors.confirmPassword?.message}
-            {...register('confirmPassword')}
-          />
-
-          <p className="text-xs leading-5 text-secondary">
-            By creating an account, you agree to our{' '}
-            <Link href="/terms" className="font-medium text-accent hover:underline">
-              Terms of Service
-            </Link>{' '}
-            and{' '}
-            <Link
-              href="/privacy"
-              className="font-medium text-accent hover:underline"
-            >
-              Privacy Policy
-            </Link>
-            .
-          </p>
-
-          <Button
-            type="submit"
-            variant="primary"
-            size="md"
-            loading={isSubmitting}
-            disabled={isBusy}
-            className="w-full"
-          >
-            {isSubmitting ? 'Creating account...' : 'Create account'}
-          </Button>
-        </form>
-
-        <div className="relative flex items-center py-1">
-          <div className="flex-grow border-t border-border" />
-          <span className="px-3 text-xs font-medium uppercase tracking-wider text-secondary">
-            Or
-          </span>
-          <div className="flex-grow border-t border-border" />
-        </div>
-
-        <Button
-          type="button"
-          variant="outline"
-          size="md"
-          loading={isGooglePending}
-          disabled={isBusy}
-          onClick={handleGoogleSignIn}
-          className="w-full"
-        >
-          {isGooglePending ? 'Redirecting to Google...' : 'Continue with Google'}
-        </Button>
-
-        <p className="pt-1 text-center text-sm text-secondary">
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-xl font-semibold tracking-[-0.02em] text-[#151513] sm:text-2xl">
+          Register
+        </h1>
+        <p className="mt-1.5 text-sm text-[#55534C]">
           Already have an account?{' '}
           <Link
             href={loginHref}
-            className="font-medium text-accent hover:underline"
+            className="font-medium text-[#1B4332] underline-offset-4 transition-colors duration-150 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
           >
-            Sign in
+            Log in
           </Link>
         </p>
-      </CardContent>
-    </Card>
+      </div>
+
+      {serverError ? (
+        <Alert variant="error" title="Registration failed">
+          {serverError}
+        </Alert>
+      ) : null}
+
+      <GoogleSignInSection
+        isPending={isGooglePending}
+        disabled={isBusy}
+        onClick={handleGoogleSignIn}
+      />
+
+      <form onSubmit={handleFormSubmit} noValidate className="space-y-4">
+        <Input
+          label="Full name"
+          type="text"
+          autoComplete="name"
+          placeholder="Your full name"
+          inputHeight="responsive"
+          required
+          disabled={isBusy}
+          error={errors.name?.message}
+          {...register('name')}
+        />
+
+        <Input
+          label="Email address"
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          inputHeight="responsive"
+          required
+          disabled={isBusy}
+          error={errors.email?.message}
+          {...register('email')}
+        />
+
+        <PasswordInput
+          label="Password"
+          toggleTargetLabel="password"
+          autoComplete="new-password"
+          placeholder="At least 8 characters"
+          hint="Use 8 to 72 characters."
+          inputHeight="responsive"
+          required
+          disabled={isBusy}
+          error={errors.password?.message}
+          {...register('password')}
+        />
+
+        <PasswordInput
+          label="Confirm password"
+          toggleTargetLabel="confirm password"
+          autoComplete="new-password"
+          placeholder="Re-enter your password"
+          inputHeight="responsive"
+          required
+          disabled={isBusy}
+          error={errors.confirmPassword?.message}
+          {...register('confirmPassword')}
+        />
+
+        <p className="text-xs leading-5 text-[#55534C]">
+          By creating an account, you agree to our{' '}
+          <Link
+            href="/terms"
+            className="font-medium text-[#1B4332] underline-offset-4 transition-colors duration-150 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
+          >
+            Terms of Service
+          </Link>{' '}
+          and{' '}
+          <Link
+            href="/privacy"
+            className="font-medium text-[#1B4332] underline-offset-4 transition-colors duration-150 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
+          >
+            Privacy Policy
+          </Link>
+          .
+        </p>
+
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          loading={isSubmitting || isRedirecting}
+          disabled={isBusy}
+          className="w-full"
+        >
+          {isSubmitting || isRedirecting
+            ? 'Creating account...'
+            : 'Create account'}
+        </Button>
+      </form>
+    </div>
   );
 }

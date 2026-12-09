@@ -1,7 +1,10 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
+import {
+  AuthSplitShell,
+  AuthSplitSkeleton,
+} from '@/components/auth/AuthSplitShell';
 import { RegisterForm } from '@/components/auth/RegisterForm';
-import { Skeleton } from '@/components/ui/Skeleton';
 import { sanitizeCallbackUrl } from '@/lib/auth-helpers';
 
 export const metadata: Metadata = {
@@ -28,19 +31,10 @@ async function RegisterContent({
   const params = await searchParams;
   const callbackUrl = sanitizeCallbackUrl(getFirstParam(params.callbackUrl));
 
-  return <RegisterForm callbackUrl={callbackUrl} />;
-}
-
-function RegisterFormSkeleton() {
   return (
-    <div className="space-y-4 rounded-lg border border-border bg-background p-6">
-      <Skeleton className="h-6 w-40" />
-      <Skeleton className="h-4 w-64" />
-      <Skeleton className="h-10 w-full" />
-      <Skeleton className="h-10 w-full" />
-      <Skeleton className="h-10 w-full" />
-      <Skeleton className="h-10 w-full" />
-    </div>
+    <AuthSplitShell mode="register" callbackUrl={callbackUrl}>
+      <RegisterForm callbackUrl={callbackUrl} />
+    </AuthSplitShell>
   );
 }
 
@@ -50,7 +44,7 @@ export default function RegisterPage({
   searchParams: SearchParamsPromise;
 }) {
   return (
-    <Suspense fallback={<RegisterFormSkeleton />}>
+    <Suspense fallback={<AuthSplitSkeleton />}>
       <RegisterContent searchParams={searchParams} />
     </Suspense>
   );

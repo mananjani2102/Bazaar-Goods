@@ -7,15 +7,10 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { googleSignInAction, loginAction } from '@/actions/auth.actions';
 import { emitAuthLogin } from '@/components/auth/AuthSessionProvider';
+import { GoogleSignInSection } from '@/components/auth/GoogleSignInSection';
+import { PasswordInput } from '@/components/auth/PasswordInput';
 import { Alert } from '@/components/ui/Alert';
 import { Button } from '@/components/ui/Button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { type LoginInput, loginSchema } from '@/lib/validations/auth';
 
@@ -34,7 +29,9 @@ export function LoginForm({
   const [serverError, setServerError] = React.useState<string | undefined>(
     initialError
   );
+  const [isRedirecting, setIsRedirecting] = React.useState(false);
   const [isGooglePending, startGoogleTransition] = React.useTransition();
+  const submitLockRef = React.useRef(false);
 
   const {
     register,
@@ -49,40 +46,63 @@ export function LoginForm({
     },
   });
 
-  const isBusy = isSubmitting || isGooglePending;
+  const isBusy = isSubmitting || isRedirecting || isGooglePending;
 
   async function onSubmit(values: LoginInput) {
-    setServerError(undefined);
-
-    const formData = new FormData();
-    formData.set('email', values.email);
-    formData.set('password', values.password);
-    formData.set('callbackUrl', callbackUrl);
-    formData.set('redirectOnSuccess', 'false');
-
-    const result = await loginAction(formData);
-
-    if (!result.success) {
-      if (result.fieldErrors) {
-        for (const [field, messages] of Object.entries(result.fieldErrors)) {
-          if (
-            (field === 'email' || field === 'password') &&
-            messages.length > 0
-          ) {
-            setError(field, { message: messages[0] });
-          }
-        }
-      }
-      setServerError(result.message);
+    if (submitLockRef.current) {
       return;
     }
 
-    emitAuthLogin();
-    router.replace(result.data?.callbackUrl ?? callbackUrl);
-    router.refresh();
+    submitLockRef.current = true;
+    setServerError(undefined);
+
+    try {
+      const formData = new FormData();
+      formData.set('email', values.email);
+      formData.set('password', values.password);
+      formData.set('callbackUrl', callbackUrl);
+      formData.set('redirectOnSuccess', 'false');
+
+      const result = await loginAction(formData);
+
+      if (!result.success) {
+        submitLockRef.current = false;
+        if (result.fieldErrors) {
+          for (const [field, messages] of Object.entries(result.fieldErrors)) {
+            if (
+              (field === 'email' || field === 'password') &&
+              messages.length > 0
+            ) {
+              setError(field, { message: messages[0] });
+            }
+          }
+        }
+        setServerError(result.message);
+        return;
+      }
+
+      setIsRedirecting(true);
+      emitAuthLogin();
+      router.replace(result.data?.callbackUrl ?? callbackUrl);
+      router.refresh();
+    } catch {
+      submitLockRef.current = false;
+      setServerError('Unable to sign in right now. Please try again.');
+    }
+  }
+
+  function handleFormSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitLockRef.current) {
+      return;
+    }
+    void handleSubmit(onSubmit)(event);
   }
 
   function handleGoogleSignIn() {
+    if (isBusy) {
+      return;
+    }
     setServerError(undefined);
     startGoogleTransition(async () => {
       await googleSignInAction(callbackUrl);
@@ -95,93 +115,76 @@ export function LoginForm({
       : '/register';
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-xl">Sign in</CardTitle>
-        <CardDescription>
-          Enter your email and password to access your orders, wishlist, and
-          checkout.
-        </CardDescription>
-      </CardHeader>
-
-      <CardContent className="space-y-4">
-        {registered ? (
-          <Alert variant="success" title="Account created">
-            Sign in with your email and password to continue.
-          </Alert>
-        ) : null}
-
-        {serverError ? (
-          <Alert variant="error" title="Sign in failed">
-            {serverError}
-          </Alert>
-        ) : null}
-
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
-          <Input
-            label="Email address"
-            type="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            required
-            disabled={isBusy}
-            error={errors.email?.message}
-            {...register('email')}
-          />
-
-          <Input
-            label="Password"
-            type="password"
-            autoComplete="current-password"
-            placeholder="Enter your password"
-            required
-            disabled={isBusy}
-            error={errors.password?.message}
-            {...register('password')}
-          />
-
-          <Button
-            type="submit"
-            variant="primary"
-            size="md"
-            loading={isSubmitting}
-            disabled={isBusy}
-            className="w-full"
-          >
-            {isSubmitting ? 'Signing in...' : 'Sign in'}
-          </Button>
-        </form>
-
-        <div className="relative flex items-center py-1">
-          <div className="flex-grow border-t border-border" />
-          <span className="px-3 text-xs font-medium uppercase tracking-wider text-secondary">
-            Or
-          </span>
-          <div className="flex-grow border-t border-border" />
-        </div>
-
-        <Button
-          type="button"
-          variant="outline"
-          size="md"
-          loading={isGooglePending}
-          disabled={isBusy}
-          onClick={handleGoogleSignIn}
-          className="w-full"
-        >
-          {isGooglePending ? 'Redirecting to Google...' : 'Continue with Google'}
-        </Button>
-
-        <p className="pt-1 text-center text-sm text-secondary">
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-xl font-semibold tracking-[-0.02em] text-[#151513] sm:text-2xl">
+          Log in
+        </h1>
+        <p className="mt-1.5 text-sm text-[#55534C]">
           New to Bazaar Goods?{' '}
           <Link
             href={registerHref}
-            className="font-medium text-accent hover:underline"
+            className="font-medium text-[#1B4332] underline-offset-4 transition-colors duration-150 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
           >
             Create an account
           </Link>
         </p>
-      </CardContent>
-    </Card>
+      </div>
+
+      {registered ? (
+        <Alert variant="success" title="Account created">
+          Sign in with your email and password to continue.
+        </Alert>
+      ) : null}
+
+      {serverError ? (
+        <Alert variant="error" title="Sign in failed">
+          {serverError}
+        </Alert>
+      ) : null}
+
+      <GoogleSignInSection
+        isPending={isGooglePending}
+        disabled={isBusy}
+        onClick={handleGoogleSignIn}
+      />
+
+      <form onSubmit={handleFormSubmit} noValidate className="space-y-4">
+        <Input
+          label="Email address"
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          inputHeight="responsive"
+          required
+          disabled={isBusy}
+          error={errors.email?.message}
+          {...register('email')}
+        />
+
+        <PasswordInput
+          label="Password"
+          toggleTargetLabel="password"
+          autoComplete="current-password"
+          placeholder="Enter your password"
+          inputHeight="responsive"
+          required
+          disabled={isBusy}
+          error={errors.password?.message}
+          {...register('password')}
+        />
+
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          loading={isSubmitting || isRedirecting}
+          disabled={isBusy}
+          className="w-full"
+        >
+          {isSubmitting || isRedirecting ? 'Signing in...' : 'Log in'}
+        </Button>
+      </form>
+    </div>
   );
 }
