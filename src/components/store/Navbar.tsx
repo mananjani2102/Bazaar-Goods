@@ -46,7 +46,7 @@ function NavLinksFallback() {
 function HeaderSearchFallback() {
   return (
     <>
-      <div className="hidden sm:block sm:w-56 xl:w-72" aria-hidden="true">
+      <div className="hidden sm:block sm:w-56 lg:w-40 xl:w-72" aria-hidden="true">
         <Skeleton className="h-9 w-full" />
       </div>
       <Skeleton className="h-9 w-9 sm:hidden" />
@@ -72,7 +72,7 @@ export function Navbar() {
       <UtilityBar />
       <header className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-5">
+          <div className="flex shrink-0 items-center gap-3 xl:gap-5">
             <Link
               href="/"
               className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -94,9 +94,9 @@ export function Navbar() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Suspense fallback={<HeaderSearchFallback />}>
-              <div className="hidden sm:block sm:w-56 xl:w-72">
+              <div className="hidden sm:block sm:w-56 lg:w-40 xl:w-72">
                 <HeaderSearch />
               </div>
               <MobileSearchTrigger />

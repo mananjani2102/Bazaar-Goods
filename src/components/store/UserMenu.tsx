@@ -85,13 +85,13 @@ export function UserMenu({ user }: UserMenuProps) {
       <div className="hidden items-center gap-2 lg:flex">
         <Link
           href="/login"
-          className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border-strong bg-background px-3 text-[13px] font-medium text-foreground transition-colors duration-150 hover:bg-surface"
+          className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border-strong bg-background px-3 text-[13px] font-medium whitespace-nowrap text-foreground transition-colors duration-150 hover:bg-surface"
         >
           <span>Log in</span>
         </Link>
         <Link
           href="/register"
-          className="inline-flex h-9 items-center rounded-md bg-accent px-3.5 text-[13px] font-medium text-accent-foreground transition-colors duration-150 hover:bg-accent-hover"
+          className="inline-flex h-9 items-center rounded-md bg-accent px-3.5 text-[13px] font-medium whitespace-nowrap text-accent-foreground transition-colors duration-150 hover:bg-accent-hover"
         >
           Register
         </Link>
@@ -111,7 +111,7 @@ export function UserMenu({ user }: UserMenuProps) {
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label="Account menu"
-        className="inline-flex h-9 max-w-[190px] items-center gap-2 rounded-md border border-border bg-background px-2 text-[13px] font-medium text-foreground transition-colors duration-150 hover:bg-surface"
+        className="inline-flex h-9 max-w-[165px] items-center gap-2 rounded-md border border-border bg-background px-2 text-[13px] font-medium text-foreground transition-colors duration-150 hover:bg-surface xl:max-w-[190px]"
       >
         <span
           aria-hidden="true"

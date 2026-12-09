@@ -76,41 +76,42 @@ export function Pagination({
     <nav
       aria-label="Pagination"
       className={cn(
-        'flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6',
+        'mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6',
         className
       )}
     >
-      <p className="text-xs text-secondary">
-        Page <span className="font-medium text-foreground">{page}</span> of{' '}
-        <span className="font-medium text-foreground">{totalPages}</span>
+      <p className="text-xs text-secondary tabular-nums">
+        Page <span className="font-semibold text-foreground">{page}</span> of{' '}
+        <span className="font-semibold text-foreground">{totalPages}</span>
       </p>
 
-      <div className="flex items-center gap-1.5">
+      <div className="flex flex-wrap items-center gap-1.5">
         {hasPrev ? (
           <Link
             href={buildPageHref(basePath, page - 1, searchParams)}
-            className="inline-flex h-9 items-center gap-1 rounded-md border border-border-strong bg-background px-3 text-xs font-medium text-foreground transition-colors duration-150 hover:bg-surface"
+            aria-label="Previous page"
+            className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-surface sm:h-9 sm:min-w-0 sm:px-3"
           >
-            <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Previous</span>
+            <ChevronLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="sr-only sm:not-sr-only">Previous</span>
           </Link>
         ) : (
           <span
             aria-disabled="true"
-            className="inline-flex h-9 cursor-not-allowed items-center gap-1 rounded-md border border-border bg-muted px-3 text-xs font-medium text-secondary opacity-60"
+            className="inline-flex h-11 min-w-11 cursor-not-allowed items-center justify-center gap-1 rounded-md border border-border bg-surface px-2.5 text-xs font-medium text-secondary opacity-50 sm:h-9 sm:min-w-0 sm:px-3"
           >
-            <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Previous</span>
+            <ChevronLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="sr-only sm:not-sr-only">Previous</span>
           </span>
         )}
 
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           {pages.map((item, idx) => {
             if (item === 'ellipsis') {
               return (
                 <span
                   key={`ellipsis-${idx}`}
-                  className="px-2 text-xs text-secondary"
+                  className="px-1.5 text-xs text-secondary"
                   aria-hidden="true"
                 >
                   ...
@@ -124,11 +125,12 @@ export function Pagination({
                 key={item}
                 href={buildPageHref(basePath, item, searchParams)}
                 aria-current={isCurrent ? 'page' : undefined}
+                aria-label={`Page ${item}`}
                 className={cn(
-                  'inline-flex h-9 min-w-9 items-center justify-center rounded-md border px-2.5 text-xs font-medium transition-colors duration-150',
+                  'inline-flex h-11 w-11 items-center justify-center rounded-md border text-xs font-medium tabular-nums transition-colors duration-150 sm:h-9 sm:w-9',
                   isCurrent
-                    ? 'border-accent bg-accent text-accent-foreground'
-                    : 'border-border-strong bg-background text-foreground hover:bg-surface'
+                    ? 'border-accent bg-accent font-semibold text-accent-foreground'
+                    : 'border-border bg-background text-foreground hover:border-border-strong hover:bg-surface'
                 )}
               >
                 {item}
@@ -140,18 +142,19 @@ export function Pagination({
         {hasNext ? (
           <Link
             href={buildPageHref(basePath, page + 1, searchParams)}
-            className="inline-flex h-9 items-center gap-1 rounded-md border border-border-strong bg-background px-3 text-xs font-medium text-foreground transition-colors duration-150 hover:bg-surface"
+            aria-label="Next page"
+            className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground transition-colors duration-150 hover:border-border-strong hover:bg-surface sm:h-9 sm:min-w-0 sm:px-3"
           >
-            <span>Next</span>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="sr-only sm:not-sr-only">Next</span>
+            <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </Link>
         ) : (
           <span
             aria-disabled="true"
-            className="inline-flex h-9 cursor-not-allowed items-center gap-1 rounded-md border border-border bg-muted px-3 text-xs font-medium text-secondary opacity-60"
+            className="inline-flex h-11 min-w-11 cursor-not-allowed items-center justify-center gap-1 rounded-md border border-border bg-surface px-2.5 text-xs font-medium text-secondary opacity-50 sm:h-9 sm:min-w-0 sm:px-3"
           >
-            <span>Next</span>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="sr-only sm:not-sr-only">Next</span>
+            <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </span>
         )}
       </div>

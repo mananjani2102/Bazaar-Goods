@@ -181,7 +181,7 @@ export function NavLinks({
             : undefined
         }
         className={cn(
-          'relative inline-flex h-16 items-center px-3 text-sm whitespace-nowrap transition-colors duration-150',
+          'relative inline-flex h-16 items-center px-2 text-sm whitespace-nowrap transition-colors duration-150 xl:px-3',
           pathname === '/products' || pathname.startsWith('/products/')
             ? 'font-semibold text-foreground'
             : 'font-medium text-secondary hover:text-foreground'
@@ -191,7 +191,7 @@ export function NavLinks({
         {pathname === '/products' || pathname.startsWith('/products/') ? (
           <span
             aria-hidden="true"
-            className="absolute inset-x-3 bottom-0 h-[2px] bg-accent"
+            className="absolute inset-x-2 bottom-0 h-[2px] bg-accent xl:inset-x-3"
           />
         ) : null}
       </Link>
@@ -209,7 +209,7 @@ export function NavLinks({
           aria-controls={megaPanelId}
           aria-haspopup="true"
           className={cn(
-            'relative inline-flex h-16 items-center gap-1 px-3 text-sm whitespace-nowrap transition-colors duration-150',
+            'relative inline-flex h-16 items-center gap-1 px-2 text-sm whitespace-nowrap transition-colors duration-150 xl:px-3',
             categoriesActive || isMegaOpen
               ? 'font-semibold text-foreground'
               : 'font-medium text-secondary hover:text-foreground'
@@ -226,7 +226,7 @@ export function NavLinks({
           {categoriesActive ? (
             <span
               aria-hidden="true"
-              className="absolute inset-x-3 bottom-0 h-[2px] bg-accent"
+              className="absolute inset-x-2 bottom-0 h-[2px] bg-accent xl:inset-x-3"
             />
           ) : null}
         </button>
@@ -340,7 +340,7 @@ export function NavLinks({
             }}
             aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'relative inline-flex h-16 items-center px-3 text-sm whitespace-nowrap transition-colors duration-150',
+              'relative inline-flex h-16 items-center px-2 text-sm whitespace-nowrap transition-colors duration-150 xl:px-3',
               isActive
                 ? 'font-semibold text-foreground'
                 : 'font-medium text-secondary hover:text-foreground'
@@ -350,7 +350,7 @@ export function NavLinks({
             {isActive ? (
               <span
                 aria-hidden="true"
-                className="absolute inset-x-3 bottom-0 h-[2px] bg-accent"
+                className="absolute inset-x-2 bottom-0 h-[2px] bg-accent xl:inset-x-3"
               />
             ) : null}
           </Link>
