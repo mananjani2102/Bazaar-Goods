@@ -8,6 +8,9 @@ export interface EmptyStateProps {
   description?: string;
   action?: React.ReactNode;
   className?: string;
+  iconClassName?: string;
+  surface?: 'subtle' | 'white';
+  iconSurface?: 'default' | 'subtle';
 }
 
 export function EmptyState({
@@ -16,16 +19,28 @@ export function EmptyState({
   description,
   action,
   className,
+  iconClassName,
+  surface = 'subtle',
+  iconSurface = 'default',
 }: EmptyStateProps) {
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-lg border border-border bg-surface px-6 py-12 text-center',
+        'flex flex-col items-center justify-center rounded-lg border px-6 py-12 text-center',
+        surface === 'white'
+          ? 'border-[#E6E3DB] bg-white'
+          : 'border-border bg-surface',
         className
       )}
     >
       <div
-        className="mb-3 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-background text-secondary shadow-[var(--shadow-card)]"
+        className={cn(
+          'mb-3 flex h-12 w-12 items-center justify-center rounded-md border',
+          iconSurface === 'subtle'
+            ? 'border-[#E6E3DB] bg-[#F3F1EC] text-[#151513]'
+            : 'border-border bg-background text-secondary shadow-[var(--shadow-card)]',
+          iconClassName
+        )}
         aria-hidden="true"
       >
         {icon ?? <PackageOpen className="h-5 w-5" />}
