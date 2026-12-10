@@ -73,6 +73,8 @@ export function WishlistButton({
     );
   }
 
+  const isLargeIcon = variant === 'icon' && size === 'lg';
+
   return (
     <button
       type="button"
@@ -80,15 +82,27 @@ export function WishlistButton({
       aria-label={ariaLabel}
       onClick={handleClick}
       className={cn(
-        'inline-flex h-8 w-8 items-center justify-center rounded-md border bg-background text-secondary transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+        'group/wish relative inline-flex shrink-0 items-center justify-center rounded-md border transition-all duration-150 ease-[var(--ease-ui)] active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]',
+        isLargeIcon
+          ? 'h-11 w-11'
+          : 'h-8 w-8 bg-white/95 before:absolute before:-inset-1.5 before:content-[\'\'] sm:before:hidden',
         isSaved
-          ? 'border-accent bg-accent-subtle text-accent hover:bg-accent-subtle'
-          : 'border-border hover:border-border-strong hover:bg-surface hover:text-foreground',
+          ? isLargeIcon
+            ? 'border-[#1B4332] bg-[#EAF3EE] text-[#1B4332] hover:border-[#133124]'
+            : 'border-[#1B4332] text-[#1B4332] hover:border-[#133124]'
+          : isLargeIcon
+            ? 'border-[#CFCBC0] bg-white text-[#55534C] hover:border-[#151513] hover:text-[#151513]'
+            : 'border-[#E6E3DB] text-[#55534C] hover:border-[#151513] hover:text-[#151513]',
         className
       )}
     >
       <Heart
-        className={cn('h-4 w-4', isSaved ? 'fill-current' : undefined)}
+        className={cn(
+          'h-4 w-4 transition-transform duration-150 ease-[var(--ease-ui)]',
+          isSaved
+            ? 'scale-105 fill-current'
+            : 'group-hover/wish:scale-105 group-active/wish:scale-90'
+        )}
         aria-hidden="true"
       />
     </button>
