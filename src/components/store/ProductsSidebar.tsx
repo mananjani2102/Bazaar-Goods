@@ -1,13 +1,12 @@
 import {
   ProductSidebarFilters,
-  type SubCategoryItem,
+  type CategoryTreeItem,
 } from './ProductFilterControls';
 
-export type { SubCategoryItem };
+export type { CategoryTreeItem };
 
 export interface ProductsSidebarProps {
-  categories: string[];
-  subCategories: SubCategoryItem[];
+  categories: CategoryTreeItem[];
   brands: string[];
   minPrice: number | null;
   maxPrice: number | null;
