@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 import { Pagination } from '@/components/store/Pagination';
 import { ProductFilterControls } from '@/components/store/ProductFilterControls';
 import { ProductGrid } from '@/components/store/ProductGrid';
@@ -91,25 +92,33 @@ function normalizeProductSearchParams(raw: RawSearchParams): ProductQueryInput {
 
 function ProductsResultsSkeleton() {
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <Skeleton className="h-7 w-36" />
-        <Skeleton className="h-4 w-56" />
+    <div className="space-y-5">
+      <div className="flex flex-col gap-2 border-b border-[#E6E3DB] pb-4 sm:flex-row sm:items-baseline sm:justify-between">
+        <Skeleton className="h-8 w-40" />
+        <Skeleton className="h-4 w-48" />
       </div>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <Skeleton className="h-10 flex-1" />
-        <Skeleton className="h-10 w-48" />
+      <div className="rounded-lg border border-[#E6E3DB] bg-white p-2">
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <Skeleton className="h-11 flex-1 sm:h-9" />
+          <Skeleton className="h-11 w-full sm:h-9 sm:w-56" />
+        </div>
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 6 }, (_, index) => (
           <div
             key={index}
-            className="space-y-3 rounded-lg border border-border p-3"
+            className="space-y-3 overflow-hidden rounded-lg border border-[#E6E3DB] bg-white pb-4"
           >
-            <Skeleton className="aspect-square w-full" />
-            <Skeleton className="h-3 w-24" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-5 w-20" />
+            <Skeleton className="aspect-[4/3] w-full rounded-none" />
+            <div className="space-y-2.5 px-4">
+              <Skeleton className="h-3 w-24" />
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-2/3" />
+              <div className="flex items-center justify-between pt-2">
+                <Skeleton className="h-5 w-20" />
+                <Skeleton className="h-8 w-24" />
+              </div>
+            </div>
           </div>
         ))}
       </div>
@@ -153,8 +162,11 @@ async function ProductsResults({
   const result = await getCachedProductList(query);
 
   const startCount =
-    result.total === 0 ? 0 : (result.page - 1) * result.limit + 1;
-  const endCount = Math.min(result.page * result.limit, result.total);
+    result.items.length === 0 ? 0 : (result.page - 1) * result.limit + 1;
+  const endCount =
+    result.items.length === 0
+      ? 0
+      : Math.min(result.page * result.limit, result.total);
 
   const paginationSearchParams: Record<string, string | undefined> = {
     search: query.search,
@@ -168,6 +180,14 @@ async function ProductsResults({
     sort: query.sort !== 'newest' ? query.sort : undefined,
   };
 
+  const firstPageParams = new URLSearchParams();
+  for (const [key, value] of Object.entries(paginationSearchParams)) {
+    if (value) firstPageParams.set(key, value);
+  }
+  const firstPageHref = firstPageParams.toString()
+    ? `/products?${firstPageParams.toString()}`
+    : '/products';
+
   const hasFilters = Boolean(
     query.search ||
       query.category ||
@@ -177,36 +197,96 @@ async function ProductsResults({
       query.maxPrice !== undefined
   );
 
+  const isOutOfRangePage = result.total > 0 && result.items.length === 0;
+  const pageHeading = query.subCategory ?? query.category ?? 'Products';
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Products
+    <div className="space-y-5">
+      <div className="space-y-1.5 border-b border-[#E6E3DB] pb-4">
+        {query.category || query.subCategory ? (
+          <nav
+            aria-label="Catalog breadcrumb"
+            className="flex flex-wrap items-center gap-1 text-xs text-[#55534C]"
+          >
+            <Link
+              href="/products"
+              className="transition-colors duration-150 hover:text-[#151513]"
+            >
+              Products
+            </Link>
+            {query.category ? (
+              <>
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                {query.subCategory ? (
+                  <Link
+                    href={`/products?category=${encodeURIComponent(query.category)}`}
+                    className="transition-colors duration-150 hover:text-[#151513]"
+                  >
+                    {query.category}
+                  </Link>
+                ) : (
+                  <span className="font-medium text-[#151513]">
+                    {query.category}
+                  </span>
+                )}
+              </>
+            ) : null}
+            {query.subCategory ? (
+              <>
+                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="font-medium text-[#151513]">
+                  {query.subCategory}
+                </span>
+              </>
+            ) : null}
+          </nav>
+        ) : null}
+
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#151513]">
+            {pageHeading}
           </h1>
-          <p className="mt-1 text-sm text-secondary">
+          <p className="shrink-0 text-sm text-[#55534C] tabular-nums">
             {result.total === 0
               ? '0 products found'
-              : `Showing ${startCount} to ${endCount} of ${result.total} ${result.total === 1 ? 'product' : 'products'}`}
+              : isOutOfRangePage
+                ? `${result.total} ${result.total === 1 ? 'product' : 'products'} across ${result.totalPages} ${result.totalPages === 1 ? 'page' : 'pages'}`
+                : `Showing ${startCount} to ${endCount} of ${result.total} ${result.total === 1 ? 'product' : 'products'}`}
           </p>
         </div>
       </div>
 
-      <ProductFilterControls />
+      <ProductFilterControls
+        resolvedCategory={query.category}
+        resolvedSubCategory={query.subCategory}
+      />
 
       {result.items.length === 0 ? (
         <EmptyState
-          title="No products match your filters"
+          title={
+            isOutOfRangePage
+              ? `No products on page ${result.page}`
+              : 'No products match your filters'
+          }
           description={
-            hasFilters
-              ? 'No active products matched your current search or filter selection.'
-              : 'No active products are currently available in the catalog.'
+            isOutOfRangePage
+              ? `There ${result.totalPages === 1 ? 'is' : 'are'} only ${result.totalPages} ${result.totalPages === 1 ? 'page' : 'pages'} of matching products.`
+              : hasFilters
+                ? 'No active products matched your current search or filter selection.'
+                : 'No active products are currently available in the catalog.'
           }
           action={
-            hasFilters ? (
+            isOutOfRangePage ? (
+              <Link
+                href={firstPageHref}
+                className="inline-flex h-11 items-center rounded-md border border-[#E6E3DB] bg-white px-4 text-sm font-medium text-[#151513] transition-colors duration-150 hover:border-[#CFCBC0] hover:bg-[#FAF9F6] sm:h-9"
+              >
+                Go to page 1
+              </Link>
+            ) : hasFilters ? (
               <Link
                 href="/products"
-                className="inline-flex h-9 items-center rounded-md border border-border-strong bg-background px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface"
+                className="inline-flex h-11 items-center rounded-md border border-[#E6E3DB] bg-white px-4 text-sm font-medium text-[#151513] transition-colors duration-150 hover:border-[#CFCBC0] hover:bg-[#FAF9F6] sm:h-9"
               >
                 Clear all filters
               </Link>

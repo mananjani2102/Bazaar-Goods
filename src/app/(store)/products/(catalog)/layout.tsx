@@ -11,13 +11,7 @@ async function getProductSidebarFacets(): Promise<ProductsSidebarProps> {
   const facets = await getCachedCatalogFacets();
 
   return {
-    categories: facets.categories.map((category) => category.name),
-    subCategories: facets.categories.flatMap((category) =>
-      category.subCategories.map((subCategory) => ({
-        category: category.name,
-        subCategory: subCategory.name,
-      }))
-    ),
+    categories: facets.categories,
     brands: facets.brands,
     minPrice: facets.minPrice,
     maxPrice: facets.maxPrice,
@@ -31,25 +25,30 @@ async function ProductsSidebarLoader() {
 
 function ProductsSidebarSkeleton() {
   return (
-    <div className="space-y-5">
-      <div className="space-y-2">
-        <Skeleton className="h-3 w-20" />
-        <Skeleton className="h-6 w-full" />
-        <Skeleton className="h-6 w-4/5" />
-        <Skeleton className="h-6 w-3/4" />
+    <div className="divide-y divide-[#E6E3DB]">
+      <div className="space-y-2.5 pb-4">
+        <Skeleton className="h-4 w-24" />
+        <Skeleton className="h-7 w-full" />
+        <Skeleton className="h-7 w-4/5" />
+        <Skeleton className="h-6 w-3/5" />
+        <Skeleton className="h-7 w-3/4" />
       </div>
-      <div className="space-y-2 border-t border-border pt-4">
-        <Skeleton className="h-3 w-16" />
+      <div className="space-y-2.5 py-4">
+        <Skeleton className="h-4 w-16" />
         <Skeleton className="h-6 w-full" />
+        <Skeleton className="h-6 w-5/6" />
         <Skeleton className="h-6 w-2/3" />
       </div>
-      <div className="space-y-2 border-t border-border pt-4">
-        <Skeleton className="h-3 w-24" />
-        <div className="grid grid-cols-2 gap-2">
+      <div className="space-y-2.5 pt-4">
+        <Skeleton className="h-4 w-24" />
+        <div className="grid grid-cols-2 gap-2.5">
           <Skeleton className="h-9 w-full" />
           <Skeleton className="h-9 w-full" />
         </div>
-        <Skeleton className="h-8 w-full" />
+        <div className="flex gap-2">
+          <Skeleton className="h-8 flex-1" />
+          <Skeleton className="h-8 w-16" />
+        </div>
       </div>
     </div>
   );
@@ -61,8 +60,8 @@ export default function ProductsLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:gap-6">
         <CollapsiblePanel title="Filters">
           <Suspense fallback={<ProductsSidebarSkeleton />}>
             <ProductsSidebarLoader />
