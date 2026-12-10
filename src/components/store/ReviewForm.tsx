@@ -114,13 +114,13 @@ export function ReviewForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-4 rounded-lg border border-border bg-surface p-4"
+      className="space-y-4 rounded-lg border border-[#E6E3DB] bg-white p-5"
     >
       <div className="space-y-1">
-        <h3 className="text-sm font-semibold text-foreground">
+        <h3 className="text-sm font-semibold text-[#151513]">
           {mode === 'create' ? 'Write a review' : 'Edit your review'}
         </h3>
-        <p className="text-xs text-secondary">
+        <p className="text-xs text-[#55534C]">
           Share your experience with this delivered product.
         </p>
       </div>

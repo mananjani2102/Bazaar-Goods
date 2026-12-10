@@ -123,10 +123,10 @@ export function StarRatingInput({
                 }}
                 onKeyDown={(event) => handleKeyDown(event, star)}
                 className={cn(
-                  'inline-flex h-9 w-9 items-center justify-center rounded border transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50',
+                  'inline-flex h-11 w-11 items-center justify-center rounded-md border transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332] disabled:cursor-not-allowed disabled:opacity-50 sm:h-9 sm:w-9',
                   isFilled
-                    ? 'border-accent/30 bg-accent-subtle text-accent'
-                    : 'border-border bg-background text-border-strong hover:border-border-strong hover:text-secondary'
+                    ? 'border-[#EED8A8] bg-[#FDF6E8] text-[#9A5B0C]'
+                    : 'border-[#CFCBC0] bg-white text-[#CFCBC0] hover:border-[#151513] hover:text-[#55534C]'
                 )}
               >
                 <Star
@@ -138,7 +138,7 @@ export function StarRatingInput({
           })}
         </div>
 
-        <span className="text-xs font-medium text-secondary">
+        <span className="text-xs font-medium text-[#55534C] tabular-nums">
           {value > 0 ? `${value} out of 5` : 'Select a rating'}
         </span>
       </div>
@@ -147,7 +147,7 @@ export function StarRatingInput({
         <p
           id={errorId}
           role="alert"
-          className="text-xs font-medium text-[#B91C1C]"
+          className="text-xs font-medium text-[#9B2226]"
         >
           {error}
         </p>

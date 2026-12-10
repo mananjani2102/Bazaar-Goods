@@ -93,7 +93,7 @@ export function ReviewItemActions({
         </Alert>
       ) : null}
 
-      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
+      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#EFECE6] pt-3">
         <Button
           type="button"
           variant="outline"
@@ -110,7 +110,7 @@ export function ReviewItemActions({
 
         <Button
           type="button"
-          variant="danger"
+          variant="outline"
           size="sm"
           disabled={isBusy}
           loading={isBusy}
@@ -118,6 +118,7 @@ export function ReviewItemActions({
             setErrorMessage(undefined);
             setIsDeleteDialogOpen(true);
           }}
+          className="border-[#F0C4C6] text-[#9B2226] hover:border-[#9B2226] hover:bg-[#FCEEEE]"
         >
           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Delete</span>
