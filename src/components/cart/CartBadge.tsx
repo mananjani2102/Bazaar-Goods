@@ -6,10 +6,29 @@ import { cn } from '@/lib/cn';
 import { useCartStore } from '@/lib/stores/cart.store';
 import { MiniCartDrawer } from './MiniCartDrawer';
 
+export const OPEN_MINI_CART_EVENT = 'bazaar:open-mini-cart';
+
+export function openMiniCartDrawer(): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(OPEN_MINI_CART_EVENT));
+  }
+}
+
 export function CartBadge() {
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const items = useCartStore((state) => state.items);
   const hasHydrated = useCartStore((state) => state.hasHydrated);
+
+  React.useEffect(() => {
+    function handleOpenDrawer() {
+      setDrawerOpen(true);
+    }
+
+    window.addEventListener(OPEN_MINI_CART_EVENT, handleOpenDrawer);
+    return () => {
+      window.removeEventListener(OPEN_MINI_CART_EVENT, handleOpenDrawer);
+    };
+  }, []);
 
   const totalCount = hasHydrated
     ? items.reduce((sum, item) => sum + item.quantity, 0)
