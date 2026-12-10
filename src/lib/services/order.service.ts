@@ -46,6 +46,23 @@ export interface PaginatedOrdersResult {
   totalPages: number;
 }
 
+export interface RecentAccountOrderPreview {
+  id: string;
+  orderNumber: string;
+  primaryItemName: string;
+  extraItemCount: number;
+  totalItems: number;
+  total: number;
+  status: OrderStatus;
+  createdAt: string;
+}
+
+export interface UserAccountOrderSummary {
+  totalOrders: number;
+  activeOrders: number;
+  recentOrders: RecentAccountOrderPreview[];
+}
+
 export interface OrderActor {
   id: string;
   role: UserRole;
@@ -258,6 +275,64 @@ export async function listUserOrders(
     page: safePage,
     limit: safeLimit,
     totalPages: Math.ceil(total / safeLimit),
+  };
+}
+
+/**
+ * Fetches lightweight order counts and up to two most recent orders for the account overview.
+ */
+export async function getUserAccountOrderSummary(
+  userId: string,
+  recentLimit = 2
+): Promise<UserAccountOrderSummary> {
+  if (!isValidObjectId(userId)) {
+    throw BadRequestError('Invalid user identifier.');
+  }
+
+  const safeLimit =
+    Number.isInteger(recentLimit) && recentLimit > 0
+      ? Math.min(recentLimit, 5)
+      : 2;
+
+  await connectToDatabase();
+
+  const [totalOrders, activeOrders, recentDocs] = await Promise.all([
+    Order.countDocuments({ user: userId }),
+    Order.countDocuments({
+      user: userId,
+      ...USER_ORDER_FILTER_MAP.active,
+    }),
+    Order.find({ user: userId })
+      .sort({ createdAt: -1, _id: -1 })
+      .limit(safeLimit)
+      .select('orderNumber items total status createdAt')
+      .lean(),
+  ]);
+
+  const recentOrders: RecentAccountOrderPreview[] = recentDocs.map((doc) => {
+    const items = Array.isArray(doc.items) ? doc.items : [];
+    const firstItemName = items[0]?.name?.trim() || doc.orderNumber;
+    const totalItems = items.reduce(
+      (sum, item) => sum + (Number(item.quantity) || 0),
+      0
+    );
+
+    return {
+      id: String(doc._id),
+      orderNumber: doc.orderNumber,
+      primaryItemName: firstItemName,
+      extraItemCount: Math.max(0, items.length - 1),
+      totalItems,
+      total: doc.total,
+      status: doc.status,
+      createdAt: toIsoString(doc.createdAt),
+    };
+  });
+
+  return {
+    totalOrders,
+    activeOrders,
+    recentOrders,
   };
 }
 
