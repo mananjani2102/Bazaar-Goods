@@ -2,8 +2,6 @@
 
 Full-stack Next.js e-commerce application with two distinct interfaces: a customer-facing Storefront and a dense, table-first Admin Panel, operating with Cash on Delivery (COD) fulfillment and MongoDB persistence.
 
-Live Deployed URL: `[Add Vercel Production URL here]`
-
 ## Table of Contents
 
 - [Project Overview](#project-overview)
@@ -15,7 +13,7 @@ Live Deployed URL: `[Add Vercel Production URL here]`
 - [Revenue Ledger Rules](#revenue-ledger-rules)
 - [State Management Architecture](#state-management-architecture)
 - [Project Structure](#project-structure)
-- [Screenshots](#screenshots)
+- [Verification](#verification)
 - [Deployment](#deployment)
 
 ## Project Overview
@@ -38,9 +36,9 @@ The application separates customer shopping flows from administrative operations
 - **Cart (`/cart`)**: Guest `localStorage` cart via Zustand (`store-cart-v1`) that automatically merges into MongoDB on login and uses MongoDB as the source of truth while signed in.
 - **Wishlist (`/wishlist`)**: Persistent saved product IDs in Zustand (`store-wishlist-v1`) hydrated against live catalog data via `/api/products/batch`.
 - **Checkout (`/checkout`)**: Protected route using React Hook Form and Zod validation for shipping details, COD-only fulfillment, server-authoritative pricing, and atomic conditional stock decrement (`stock >= quantity`).
-- **My Orders (`/orders`) & Order Details (`/orders/[id]`)**: Filterable order list, chronological status history timeline, user cancellation (`PENDING` or `CONFIRMED` with a required reason), and 7-day return request submission (`DELIVERED` to `RETURN_REQUESTED` with a required reason).
+- **Account & My Orders (`/account`, `/orders`, `/orders/[id]`)**: Profile overview with live order summary counts, filterable order list, visual fulfillment progress stepper and chronological status timeline, user cancellation (`PENDING` or `CONFIRMED` with a required reason), and 7-day return request submission (`DELIVERED` to `RETURN_REQUESTED` with a required reason).
 - **Verified-Buyer Reviews**: Customers can submit, edit, or delete reviews only for products present in their own `DELIVERED` orders, updating product ratings on the server.
-- **Legal, Support, and SEO Pages**: `/about`, `/contact`, `/privacy`, `/terms`, `robots.txt`, `sitemap.xml`, custom `404` pages, and App Router `favicon.ico`, `icon.tsx`, and `apple-icon.tsx`.
+- **Authentication & Legal Pages**: Split-layout `/login` and `/register` (Credentials + Google OAuth), `/about`, `/contact`, `/privacy`, `/terms` with sticky section navigation, `robots.txt`, `sitemap.xml`, custom `404` pages, and App Router `favicon.ico`, `icon.tsx`, and `apple-icon.tsx`.
 
 ### Admin Panel (Admin Side)
 
@@ -253,8 +251,8 @@ src/
   proxy.ts                       # Auth and admin route guard proxy
   actions/                       # Server Actions (auth, cart, order, product, review)
   app/
-    (store)/                     # Public storefront routes (/, /products, /categories, /cart, legal)
-    (auth)/                      # /login, /register
+    (store)/                     # Public storefront routes (/, /products/(catalog), /products/[id], /categories, /cart, legal)
+    (auth)/                      # /login, /register with shared split shell
     (account)/                   # Protected user routes (/account, /wishlist, /checkout, /orders)
     admin/                       # Protected admin routes (/admin, /admin/orders, /admin/products)
     api/                         # Route Handlers (/api/auth, /api/cart, /api/orders, /api/products, /api/admin/stats)
@@ -264,7 +262,14 @@ src/
     robots.ts                    # Dynamic robots.txt
     sitemap.ts                   # Dynamic sitemap.xml
     not-found.tsx                # Custom 404 page
-  components/                    # UI, storefront, cart, orders, review, and admin components
+  components/
+    account/                     # Account layout shell, sidebar, and avatar
+    admin/                       # Dense table-first admin dashboard, order, and product components
+    auth/                        # Split auth shell, password visibility toggle, login/register forms
+    cart/                        # Cart badge, cart page client, mini-cart drawer, sync manager
+    orders/                      # Checkout form, progress stepper, status badges, timeline, actions
+    store/                       # Catalog filters, product cards, reviews, wishlist, legal layouts
+    ui/                          # Shared primitives (Button, Input, Select, Badge, ConfirmDialog, etc.)
   lib/
     config.ts                    # APP_TIMEZONE, RETURN_WINDOW_DAYS, shipping fees, INR formatter
     date-ranges.ts               # Timezone-safe date range calculations (Monday start)
@@ -277,39 +282,15 @@ src/
   models/                        # Mongoose models (User, Product, Cart, Order, RevenueEntry, Review)
 ```
 
-## Screenshots
+## Verification
 
-Save final verification screenshots under `docs/screenshots/` using the filenames below before submission.
+Run type-checking, linting, and production build checks locally:
 
-### Capture Checklist
-
-- [ ] `docs/screenshots/01-storefront-home.png` - Storefront Home (desktop)
-- [ ] `docs/screenshots/02-products-filters.png` - Products Page with sidebar filters
-- [ ] `docs/screenshots/03-product-detail.png` - Product Detail Page with variants and verified reviews
-- [ ] `docs/screenshots/04-cart-checkout.png` - Cart Page and Checkout Form (Cash on Delivery)
-- [ ] `docs/screenshots/05-order-details.png` - User Order Details with Status Timeline and Cancel/Return controls
-- [ ] `docs/screenshots/06-admin-dashboard.png` - Admin Dashboard (Order stats, Revenue cards, and Low stock)
-- [ ] `docs/screenshots/07-admin-orders.png` - Admin Orders Management (Pending tab and Allowed-transition detail view)
-- [ ] `docs/screenshots/08-admin-products.png` - Admin Products Table and Add/Edit Product Form
-
-### Screenshot Previews
-
-1. **Storefront Home (desktop)**
-   ![Storefront Home](docs/screenshots/01-storefront-home.png)
-2. **Products Page with sidebar filters**
-   ![Products Page with sidebar filters](docs/screenshots/02-products-filters.png)
-3. **Product Detail Page with variants and verified reviews**
-   ![Product Detail Page](docs/screenshots/03-product-detail.png)
-4. **Cart Page and Checkout Form (Cash on Delivery)**
-   ![Cart and Checkout](docs/screenshots/04-cart-checkout.png)
-5. **User Order Details with Status Timeline and Cancel/Return controls**
-   ![User Order Details](docs/screenshots/05-order-details.png)
-6. **Admin Dashboard (Order stats, Revenue cards, and Low stock)**
-   ![Admin Dashboard](docs/screenshots/06-admin-dashboard.png)
-7. **Admin Orders Management (Pending tab and Allowed-transition detail view)**
-   ![Admin Orders Management](docs/screenshots/07-admin-orders.png)
-8. **Admin Products Table and Add/Edit Product Form**
-   ![Admin Products Management](docs/screenshots/08-admin-products.png)
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
 ## Deployment
 
