@@ -2,67 +2,69 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import {
-  ArrowRight,
-  Banknote,
-  CheckCircle2,
-  MapPin,
-  Package,
-} from 'lucide-react';
+import { ArrowRight, CheckCircle2, Package } from 'lucide-react';
 import { ClearLocalCartOnMount } from '@/components/orders/ClearLocalCartOnMount';
-import { Badge, type BadgeVariant } from '@/components/ui/Badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { OrderStatusBadge } from '@/components/orders/OrderStatusBadge';
 import { ProductImage } from '@/components/ui/ProductImage';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { requirePageUser } from '@/lib/auth-helpers';
-import { APP_TIMEZONE, formatCurrency } from '@/lib/config';
+import { formatCurrency } from '@/lib/config';
+import { formatDateTime } from '@/lib/date-ranges';
 import { isAppError } from '@/lib/errors';
 import { getOrderByIdForActor } from '@/lib/services/order.service';
-import type { OrderStatus, SerializedOrder } from '@/types';
+import type { SerializedOrder } from '@/types';
 
 export const metadata: Metadata = {
   title: 'Order Confirmed',
-  description: 'Your Cash on Delivery order confirmation and summary.',
+  description: 'Your Cash on Delivery order confirmation and receipt.',
   robots: { index: false, follow: false },
 };
 
-const ORDER_STATUS_META: Record<
-  OrderStatus,
-  { label: string; variant: BadgeVariant }
-> = {
-  PENDING: { label: 'Pending', variant: 'warning' },
-  CONFIRMED: { label: 'Confirmed', variant: 'info' },
-  SHIPPED: { label: 'Shipped', variant: 'info' },
-  DELIVERED: { label: 'Delivered', variant: 'success' },
-  CANCELLED: { label: 'Cancelled', variant: 'neutral' },
-  REJECTED: { label: 'Rejected', variant: 'danger' },
-  RETURN_REQUESTED: { label: 'Return Requested', variant: 'warning' },
-  RETURNED: { label: 'Returned', variant: 'neutral' },
-  RETURN_REJECTED: { label: 'Return Rejected', variant: 'danger' },
-};
-
-function formatOrderDate(isoDate: string): string {
-  const date = new Date(isoDate);
-  if (Number.isNaN(date.getTime())) {
-    return isoDate;
-  }
-
-  return new Intl.DateTimeFormat('en-IN', {
-    timeZone: APP_TIMEZONE,
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(date);
-}
-
 function OrderSuccessSkeleton() {
   return (
-    <div className="space-y-6" aria-label="Loading order confirmation">
-      <Skeleton className="h-32 w-full" />
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <Skeleton className="h-44 w-full" />
-        <Skeleton className="h-44 w-full" />
+    <div
+      className="my-6 mx-auto max-w-2xl overflow-hidden rounded-lg border border-[#E6E3DB] bg-white"
+      aria-label="Loading order confirmation"
+    >
+      <div className="flex items-start gap-4 border-b border-[#C4DDD0] bg-[#EAF3EE] px-6 py-6">
+        <Skeleton className="h-7 w-7 shrink-0 rounded-full" />
+        <div className="flex-1 space-y-2.5">
+          <Skeleton className="h-7 w-40" />
+          <Skeleton className="h-4 w-80 max-w-full" />
+          <Skeleton className="h-7 w-44" />
+        </div>
       </div>
-      <Skeleton className="h-64 w-full" />
+
+      <div className="space-y-6 p-6">
+        <div className="space-y-3">
+          <Skeleton className="h-4 w-32" />
+          <div className="rounded-md border border-[#E6E3DB] p-4">
+            <div className="flex items-center gap-3.5">
+              <Skeleton className="h-12 w-12 shrink-0 rounded-md" />
+              <div className="flex-1 space-y-1.5">
+                <Skeleton className="h-4 w-48" />
+                <Skeleton className="h-3.5 w-32" />
+              </div>
+              <Skeleton className="h-4 w-16" />
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <Skeleton className="h-4 w-32" />
+          <Skeleton className="h-24 w-full rounded-md" />
+        </div>
+
+        <div className="space-y-3">
+          <Skeleton className="h-4 w-32" />
+          <Skeleton className="h-28 w-full rounded-md" />
+        </div>
+
+        <div className="flex flex-col gap-3 border-t border-[#EFECE6] pt-6 sm:flex-row">
+          <Skeleton className="h-11 w-full rounded-md sm:h-10 sm:w-32" />
+          <Skeleton className="h-11 w-full rounded-md sm:h-10 sm:w-44" />
+        </div>
+      </div>
     </div>
   );
 }
@@ -88,192 +90,174 @@ async function OrderSuccessContent({
     throw error;
   }
 
-  const statusMeta = ORDER_STATUS_META[order.status] ?? {
-    label: order.status,
-    variant: 'neutral' as BadgeVariant,
-  };
   const totalItems = order.items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="space-y-6">
+    <div>
       <ClearLocalCartOnMount />
 
-      <div className="rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] p-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex items-start gap-3">
-            <div
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#BBF7D0] bg-background text-[#166534]"
-              aria-hidden="true"
-            >
-              <CheckCircle2 className="h-5 w-5" />
-            </div>
-            <div className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#166534]">
-                Order placed
-              </p>
-              <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-                Thank you for your order
-              </h1>
-              <p className="text-sm text-secondary">
-                Order{' '}
-                <span className="font-semibold text-foreground">
-                  {order.orderNumber}
-                </span>{' '}
-                has been received and is awaiting confirmation.
-              </p>
+      <div className="my-6 mx-auto max-w-2xl overflow-hidden rounded-lg border border-[#E6E3DB] bg-white">
+        <div className="flex items-start gap-4 border-b border-[#C4DDD0] bg-[#EAF3EE] px-6 py-6">
+          <CheckCircle2
+            className="mt-0.5 h-7 w-7 shrink-0 text-[#1B4332]"
+            aria-hidden="true"
+          />
+          <div className="min-w-0 flex-1 space-y-2">
+            <h1 className="text-xl font-semibold tracking-tight text-[#151513] sm:text-2xl">
+              Order placed
+            </h1>
+            <p className="text-sm leading-6 text-[#55534C]">
+              Your Cash on Delivery order has been received and is awaiting
+              confirmation.
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="text-xs font-medium text-[#55534C]">
+                Order Number
+              </span>
+              <span className="inline-flex items-center rounded border border-[#C4DDD0] bg-white px-2.5 py-1 font-mono text-sm font-semibold text-[#151513]">
+                {order.orderNumber}
+              </span>
             </div>
           </div>
-
-          <Badge variant={statusMeta.variant} size="md">
-            {statusMeta.label}
-          </Badge>
         </div>
 
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Link
-            href={`/orders/${order.id}`}
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground transition-colors duration-150 hover:bg-accent-hover"
-          >
-            <Package className="h-4 w-4" aria-hidden="true" />
-            <span>View Order</span>
-          </Link>
-          <Link
-            href="/products"
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-border-strong bg-background px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface"
-          >
-            <span>Continue Shopping</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <Banknote className="h-4 w-4 text-accent" aria-hidden="true" />
-              <CardTitle>Order Information</CardTitle>
+        <div className="space-y-6 p-6">
+          <section aria-labelledby="success-items-heading">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2
+                id="success-items-heading"
+                className="text-xs font-semibold uppercase tracking-[0.08em] text-[#55534C]"
+              >
+                Items ordered ({totalItems})
+              </h2>
+              <span className="text-xs text-[#55534C] tabular-nums">
+                Placed {formatDateTime(order.createdAt)}
+              </span>
             </div>
-          </CardHeader>
-          <CardContent>
-            <dl className="space-y-3 text-sm">
+
+            <ul
+              className="mt-3 divide-y divide-[#EFECE6] rounded-md border border-[#E6E3DB]"
+              aria-label="Ordered items"
+            >
+              {order.items.map((item, index) => (
+                <li
+                  key={`${item.product}-${item.variant}-${index}`}
+                  className="flex items-center gap-3.5 px-4 py-3"
+                >
+                  <div className="h-12 w-12 shrink-0">
+                    <ProductImage
+                      src={item.image}
+                      alt={item.name}
+                      name={item.name}
+                      sizes="48px"
+                      className="h-12 w-12 border-[#E6E3DB]"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-[#151513]">
+                      {item.name}
+                    </p>
+                    <p className="text-xs text-[#55534C] tabular-nums">
+                      {item.variant || 'Standard'} · Qty {item.quantity} ×{' '}
+                      {formatCurrency(item.price)}
+                    </p>
+                  </div>
+                  <p className="shrink-0 text-sm font-semibold text-[#151513] tabular-nums">
+                    {formatCurrency(item.price * item.quantity)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="success-address-heading">
+            <h2
+              id="success-address-heading"
+              className="text-xs font-semibold uppercase tracking-[0.08em] text-[#55534C]"
+            >
+              Delivery address
+            </h2>
+            <address className="mt-3 space-y-1 rounded-md border border-[#E6E3DB] bg-[#FAF9F6] px-4 py-3.5 text-sm not-italic">
+              <p className="font-semibold text-[#151513]">
+                {order.shippingAddress.fullName}
+              </p>
+              <p className="text-xs text-[#55534C] tabular-nums">
+                {order.shippingAddress.phone}
+              </p>
+              <p className="pt-1 leading-relaxed text-[#151513]">
+                {order.shippingAddress.addressLine}
+              </p>
+              <p className="text-[#151513]">
+                {order.shippingAddress.city}, {order.shippingAddress.state}{' '}
+                <span className="tabular-nums">
+                  {order.shippingAddress.pincode}
+                </span>
+              </p>
+            </address>
+          </section>
+
+          <section aria-labelledby="success-payment-heading">
+            <h2
+              id="success-payment-heading"
+              className="text-xs font-semibold uppercase tracking-[0.08em] text-[#55534C]"
+            >
+              Payment summary
+            </h2>
+            <dl className="mt-3 space-y-2.5 rounded-md border border-[#E6E3DB] bg-white px-4 py-3.5 text-sm">
               <div className="flex items-center justify-between gap-4">
-                <dt className="text-secondary">Order number</dt>
-                <dd className="font-semibold text-foreground">
-                  {order.orderNumber}
+                <dt className="text-[#55534C]">Subtotal</dt>
+                <dd className="font-medium text-[#151513] tabular-nums">
+                  {formatCurrency(order.subtotal)}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4">
-                <dt className="text-secondary">Placed on</dt>
-                <dd className="font-medium text-foreground">
-                  {formatOrderDate(order.createdAt)}
+                <dt className="text-[#55534C]">Shipping</dt>
+                <dd
+                  className={
+                    order.shippingFee === 0
+                      ? 'font-medium text-[#15573B]'
+                      : 'font-medium text-[#151513] tabular-nums'
+                  }
+                >
+                  {order.shippingFee === 0
+                    ? 'Free'
+                    : formatCurrency(order.shippingFee)}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4">
-                <dt className="text-secondary">Status</dt>
+                <dt className="text-[#55534C]">Status</dt>
                 <dd>
-                  <Badge variant={statusMeta.variant} size="sm">
-                    {statusMeta.label}
-                  </Badge>
+                  <OrderStatusBadge status={order.status} size="sm" showDot />
                 </dd>
               </div>
-              <div className="flex items-center justify-between gap-4">
-                <dt className="text-secondary">Payment method</dt>
-                <dd className="font-medium text-foreground">
-                  {order.paymentMethod === 'COD'
-                    ? 'Cash on Delivery'
-                    : order.paymentMethod}
-                </dd>
+              <div className="flex items-center justify-between gap-4 border-t border-[#EFECE6] pt-3 text-base font-semibold text-[#151513]">
+                <dt>Total payable on delivery</dt>
+                <dd className="tabular-nums">{formatCurrency(order.total)}</dd>
               </div>
             </dl>
-          </CardContent>
-        </Card>
+          </section>
 
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
-              <CardTitle>Shipping Address</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-1 text-sm">
-            <p className="font-semibold text-foreground">
-              {order.shippingAddress.fullName}
-            </p>
-            <p className="text-secondary">{order.shippingAddress.phone}</p>
-            <p className="pt-1 text-foreground">
-              {order.shippingAddress.addressLine}
-            </p>
-            <p className="text-foreground">
-              {order.shippingAddress.city}, {order.shippingAddress.state}{' '}
-              {order.shippingAddress.pincode}
-            </p>
-          </CardContent>
-        </Card>
+          <div className="flex flex-col gap-3 border-t border-[#EFECE6] pt-6 sm:flex-row sm:items-center">
+            <Link
+              href={`/orders/${order.id}`}
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#1B4332] px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#133124] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332] sm:h-10 sm:w-auto"
+            >
+              <Package className="h-4 w-4" aria-hidden="true" />
+              <span>View Order</span>
+            </Link>
+            <Link
+              href="/products"
+              className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-md border border-[#CFCBC0] bg-white px-5 text-sm font-medium text-[#151513] transition-colors duration-150 hover:border-[#151513] hover:bg-[#FAF9F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332] sm:h-10 sm:w-auto"
+            >
+              <span>Continue Shopping</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </div>
       </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            Items Ordered ({totalItems}{' '}
-            {totalItems === 1 ? 'item' : 'items'})
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <ul className="divide-y divide-border" aria-label="Ordered items">
-            {order.items.map((item, index) => (
-              <li
-                key={`${item.product}-${item.variant}-${index}`}
-                className="flex items-start gap-4 py-3 first:pt-0 last:pb-0"
-              >
-                <div className="w-16 shrink-0">
-                  <ProductImage
-                    src={item.image}
-                    alt={item.name}
-                    name={item.name}
-                    sizes="64px"
-                  />
-                </div>
-                <div className="min-w-0 flex-1 space-y-0.5">
-                  <p className="text-sm font-medium text-foreground">
-                    {item.name}
-                  </p>
-                  <p className="text-xs text-secondary">
-                    Variant: {item.variant || 'Standard'}
-                  </p>
-                  <p className="text-xs text-secondary">
-                    Qty: {item.quantity} ({formatCurrency(item.price)} each)
-                  </p>
-                </div>
-                <p className="shrink-0 text-sm font-semibold text-foreground tabular-nums">
-                  {formatCurrency(item.price * item.quantity)}
-                </p>
-              </li>
-            ))}
-          </ul>
-
-          <dl className="space-y-2 border-t border-border pt-4 text-sm">
-            <div className="flex items-center justify-between gap-4">
-              <dt className="text-secondary">Subtotal</dt>
-              <dd className="font-medium text-foreground tabular-nums">
-                {formatCurrency(order.subtotal)}
-              </dd>
-            </div>
-            <div className="flex items-center justify-between gap-4">
-              <dt className="text-secondary">Shipping fee</dt>
-              <dd className="font-medium text-foreground tabular-nums">
-                {order.shippingFee === 0
-                  ? 'Free'
-                  : formatCurrency(order.shippingFee)}
-              </dd>
-            </div>
-            <div className="flex items-center justify-between gap-4 border-t border-border pt-3 text-base font-semibold text-foreground">
-              <dt>Total (Cash on Delivery)</dt>
-              <dd className="tabular-nums">{formatCurrency(order.total)}</dd>
-            </div>
-          </dl>
-        </CardContent>
-      </Card>
     </div>
   );
 }
