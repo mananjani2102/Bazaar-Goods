@@ -1,20 +1,28 @@
 const DEFAULT_SITE_URL = 'http://localhost:3000';
 
-/**
- * Resolves the canonical site URL from AUTH_URL with a safe localhost fallback.
- */
-export function getSiteUrl(): string {
-  const raw = process.env.AUTH_URL?.trim();
-  if (!raw) {
-    return DEFAULT_SITE_URL;
+function toOrigin(raw: string | undefined): string | null {
+  const value = raw?.trim();
+  if (!value) {
+    return null;
   }
 
   try {
-    const parsed = new URL(raw);
-    return parsed.origin;
+    return new URL(value).origin;
   } catch {
-    return DEFAULT_SITE_URL;
+    return null;
   }
+}
+
+/**
+ * Resolves the canonical site URL from AUTH_URL, falling back to the
+ * Netlify-provided production URL, then to localhost for local development.
+ */
+export function getSiteUrl(): string {
+  return (
+    toOrigin(process.env.AUTH_URL) ??
+    toOrigin(process.env.URL) ??
+    DEFAULT_SITE_URL
+  );
 }
 
 /**
