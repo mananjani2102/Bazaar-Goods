@@ -2,13 +2,12 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { Ban, RotateCcw } from 'lucide-react';
+import { Ban, Loader2, RotateCcw } from 'lucide-react';
 import {
   cancelOrderAction,
   requestReturnAction,
 } from '@/actions/order.actions';
 import { Alert } from '@/components/ui/Alert';
-import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { RETURN_WINDOW_DAYS } from '@/lib/config';
 import {
@@ -25,6 +24,9 @@ export interface UserOrderActionsProps {
 }
 
 type UserActionDialogType = 'CANCELLED' | 'RETURN_REQUESTED' | null;
+
+const ACTION_BUTTON_BASE_CLASS =
+  'inline-flex h-11 w-full items-center justify-center gap-2 rounded-md border px-4 text-sm font-medium whitespace-nowrap transition-colors duration-150 ease-[var(--ease-ui)] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 sm:h-10 sm:w-auto';
 
 export function UserOrderActions({
   orderId,
@@ -49,6 +51,7 @@ export function UserOrderActions({
     status === 'DELIVERED' && !canRequestReturn;
 
   const isBusy = isSubmitting || isRefreshing;
+  const showInlineLoading = isBusy && activeDialog === null;
 
   async function handleConfirm(reason?: string) {
     if (!activeDialog || isBusy) {
@@ -105,64 +108,76 @@ export function UserOrderActions({
   const isCancelDialog = activeDialog === 'CANCELLED';
 
   return (
-    <div className="space-y-3">
-      {successMessage ? (
-        <Alert variant="success" title="Order updated">
-          {successMessage}
-        </Alert>
-      ) : null}
-
-      {errorMessage ? (
-        <Alert variant="error" title="Action failed">
-          {errorMessage}
-        </Alert>
-      ) : null}
-
-      {isReturnWindowExpired ? (
-        <p className="text-xs text-secondary">
-          The {RETURN_WINDOW_DAYS}-day return window for this delivered order
-          has closed.
-        </p>
-      ) : null}
-
+    <div className="flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:shrink-0 sm:items-end">
       {canCancel || canRequestReturn ? (
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
           {canCancel ? (
-            <Button
+            <button
               type="button"
-              variant="danger"
-              size="md"
               disabled={isBusy}
-              loading={isBusy && activeDialog === null}
+              aria-busy={showInlineLoading || undefined}
               onClick={() => {
                 setErrorMessage(undefined);
                 setSuccessMessage(undefined);
                 setActiveDialog('CANCELLED');
               }}
+              className={`${ACTION_BUTTON_BASE_CLASS} border-[#9B2226] bg-white text-[#9B2226] hover:bg-[#FCEEEE] active:bg-[#F9DADA] focus-visible:outline-[#9B2226]`}
             >
-              <Ban className="h-4 w-4" aria-hidden="true" />
+              {showInlineLoading ? (
+                <Loader2
+                  className="h-4 w-4 shrink-0 animate-spin"
+                  aria-hidden="true"
+                />
+              ) : (
+                <Ban className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
               <span>{ORDER_STATUS_META.CANCELLED.actionLabel}</span>
-            </Button>
+            </button>
           ) : null}
 
           {canRequestReturn ? (
-            <Button
+            <button
               type="button"
-              variant="outline"
-              size="md"
               disabled={isBusy}
-              loading={isBusy && activeDialog === null}
+              aria-busy={showInlineLoading || undefined}
               onClick={() => {
                 setErrorMessage(undefined);
                 setSuccessMessage(undefined);
                 setActiveDialog('RETURN_REQUESTED');
               }}
+              className={`${ACTION_BUTTON_BASE_CLASS} border-[#1B4332] bg-white text-[#1B4332] hover:bg-[#EAF3EE] active:bg-[#D8EAE0] focus-visible:outline-[#1B4332]`}
             >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              {showInlineLoading ? (
+                <Loader2
+                  className="h-4 w-4 shrink-0 animate-spin"
+                  aria-hidden="true"
+                />
+              ) : (
+                <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
               <span>{ORDER_STATUS_META.RETURN_REQUESTED.actionLabel}</span>
-            </Button>
+            </button>
           ) : null}
         </div>
+      ) : null}
+
+      {isReturnWindowExpired ? (
+        <p className="text-xs text-[#55534C] sm:text-right">
+          The {RETURN_WINDOW_DAYS}-day return window for this delivered order
+          has closed.
+        </p>
+      ) : null}
+
+      {successMessage ? (
+        <Alert variant="success" title="Order updated" className="text-left sm:max-w-sm">
+          {successMessage}
+        </Alert>
+      ) : null}
+
+      {errorMessage ? (
+        <Alert variant="error" title="Action failed" className="text-left sm:max-w-sm">
+          {errorMessage}
+        </Alert>
       ) : null}
 
       <ConfirmDialog

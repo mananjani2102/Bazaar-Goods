@@ -1,58 +1,61 @@
-import type * as React from 'react';
-import {
-  Ban,
-  CheckCircle2,
-  Clock,
-  PackageCheck,
-  RotateCcw,
-  Truck,
-  XCircle,
-} from 'lucide-react';
-import { APP_TIMEZONE } from '@/lib/config';
 import { cn } from '@/lib/cn';
+import { formatDateTime } from '@/lib/date-ranges';
 import { ORDER_STATUS_META } from '@/lib/order-status';
 import type { OrderStatus, OrderStatusHistoryEntry } from '@/types';
-import { OrderStatusBadge } from './OrderStatusBadge';
 
 export interface OrderTimelineProps {
   statusHistory: OrderStatusHistoryEntry[];
   showActorName?: boolean;
 }
 
-const STATUS_ICONS: Record<
+const STATUS_DOT_STYLES: Record<
   OrderStatus,
-  React.ComponentType<{ className?: string }>
+  { ringClassName: string; dotClassName: string }
 > = {
-  PENDING: Clock,
-  CONFIRMED: CheckCircle2,
-  SHIPPED: Truck,
-  DELIVERED: PackageCheck,
-  CANCELLED: Ban,
-  REJECTED: XCircle,
-  RETURN_REQUESTED: RotateCcw,
-  RETURNED: RotateCcw,
-  RETURN_REJECTED: XCircle,
+  PENDING: {
+    ringClassName: 'border-[#EED8A8] bg-[#FDF6E8]',
+    dotClassName: 'bg-[#9A5B0C]',
+  },
+  CONFIRMED: {
+    ringClassName: 'border-[#C4D8EC] bg-[#EEF4FA]',
+    dotClassName: 'bg-[#1C4B76]',
+  },
+  SHIPPED: {
+    ringClassName: 'border-[#C4DDD0] bg-[#EAF3EE]',
+    dotClassName: 'bg-[#1B4332]',
+  },
+  DELIVERED: {
+    ringClassName: 'border-[#C5E0D1] bg-[#ECF5F0]',
+    dotClassName: 'bg-[#15573B]',
+  },
+  CANCELLED: {
+    ringClassName: 'border-[#DCD9D0] bg-[#F3F1EC]',
+    dotClassName: 'bg-[#494740]',
+  },
+  REJECTED: {
+    ringClassName: 'border-[#F0C4C6] bg-[#FCEEEE]',
+    dotClassName: 'bg-[#9B2226]',
+  },
+  RETURN_REQUESTED: {
+    ringClassName: 'border-[#EED8A8] bg-[#FDF6E8]',
+    dotClassName: 'bg-[#9A5B0C]',
+  },
+  RETURNED: {
+    ringClassName: 'border-[#DCD9D0] bg-[#F3F1EC]',
+    dotClassName: 'bg-[#494740]',
+  },
+  RETURN_REJECTED: {
+    ringClassName: 'border-[#F0C4C6] bg-[#FCEEEE]',
+    dotClassName: 'bg-[#9B2226]',
+  },
 };
-
-function formatTimelineDate(isoDate: string): string {
-  const parsed = new Date(isoDate);
-  if (Number.isNaN(parsed.getTime())) {
-    return isoDate;
-  }
-
-  return new Intl.DateTimeFormat('en-IN', {
-    timeZone: APP_TIMEZONE,
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(parsed);
-}
 
 function formatActorLabel(
   changedBy: string,
   role: OrderStatusHistoryEntry['role'],
   showActorName: boolean
 ): string {
-  const roleLabel = role === 'ADMIN' ? 'Admin' : 'Customer';
+  const roleLabel = role === 'ADMIN' ? 'Store Admin' : 'Customer';
   const trimmedName = changedBy.trim();
   const isReadableName =
     showActorName &&
@@ -60,9 +63,7 @@ function formatActorLabel(
     trimmedName !== 'Unknown user' &&
     !/^[a-f0-9]{24}$/i.test(trimmedName);
 
-  return isReadableName
-    ? `by ${trimmedName} (${roleLabel})`
-    : `by ${roleLabel}`;
+  return isReadableName ? `${trimmedName} (${roleLabel})` : roleLabel;
 }
 
 export function OrderTimeline({
@@ -80,65 +81,81 @@ export function OrderTimeline({
 
   if (orderedHistory.length === 0) {
     return (
-      <p className="text-sm text-secondary">
+      <p className="text-sm text-[#55534C]">
         No status updates have been recorded yet.
       </p>
     );
   }
 
   return (
-    <ol className="space-y-4" aria-label="Order status timeline">
+    <ol aria-label="Order status timeline">
       {orderedHistory.map((entry, index) => {
-        const Icon = STATUS_ICONS[entry.status];
         const meta = ORDER_STATUS_META[entry.status];
+        const dotStyle = STATUS_DOT_STYLES[entry.status];
         const isLast = index === orderedHistory.length - 1;
         const actorLabel = formatActorLabel(
           entry.changedBy,
           entry.role,
           showActorName
         );
+        const noteText = entry.note?.trim();
 
         return (
           <li
             key={`${entry.status}-${entry.changedAt}-${index}`}
-            className="relative flex gap-3.5"
+            className="relative flex gap-4 pb-6 last:pb-0"
           >
             {!isLast ? (
               <span
                 aria-hidden="true"
-                className="absolute left-4 top-8 -bottom-4 w-px bg-border"
+                className="absolute top-[22px] -bottom-0.5 left-[9.5px] w-px bg-[#E6E3DB]"
               />
             ) : null}
 
-            <div
+            <span
               aria-hidden="true"
               className={cn(
-                'relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border',
-                meta.badgeClassName
+                'relative z-10 mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border',
+                dotStyle.ringClassName
               )}
             >
-              <Icon className="h-4 w-4" />
-            </div>
+              <span
+                className={cn(
+                  'h-2 w-2 rounded-full',
+                  dotStyle.dotClassName
+                )}
+              />
+            </span>
 
-            <div className="min-w-0 flex-1 pb-1">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <OrderStatusBadge status={entry.status} size="sm" />
-                  <span className="text-xs font-medium text-secondary">
+                  <span className="text-sm font-semibold text-[#151513]">
+                    {meta.label}
+                  </span>
+                  <span
+                    className={cn(
+                      'inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-medium leading-4',
+                      entry.role === 'ADMIN'
+                        ? 'border-[#C4DDD0] bg-[#EAF3EE] text-[#1B4332]'
+                        : 'border-[#E6E3DB] bg-[#FAF9F6] text-[#55534C]'
+                    )}
+                  >
                     {actorLabel}
                   </span>
                 </div>
+
                 <time
                   dateTime={entry.changedAt}
-                  className="text-xs text-secondary tabular-nums"
+                  className="text-xs text-[#55534C] tabular-nums"
                 >
-                  {formatTimelineDate(entry.changedAt)}
+                  {formatDateTime(entry.changedAt)}
                 </time>
               </div>
 
-              {entry.note ? (
-                <p className="mt-2 rounded border border-border bg-surface px-3 py-2 text-xs leading-5 text-foreground">
-                  {entry.note}
+              {noteText ? (
+                <p className="mt-2 border-l-2 border-[#CFCBC0] bg-[#FAF9F6] px-3 py-2 text-xs leading-5 text-[#55534C]">
+                  {noteText}
                 </p>
               ) : null}
             </div>
