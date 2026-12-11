@@ -2,12 +2,13 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { connection } from 'next/server';
+import { ClipboardList, Plus } from 'lucide-react';
 import { LowStockTable } from '@/components/admin/LowStockTable';
 import { OrderStatsGrid } from '@/components/admin/OrderStatsGrid';
 import { RecentOrdersTable } from '@/components/admin/RecentOrdersTable';
 import {
   RevenueCardsSection,
-  RevenueCardsSkeleton,
+  RevenueStripSkeleton,
 } from '@/components/admin/RevenueCardsSection';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { APP_TIMEZONE } from '@/lib/config';
@@ -22,18 +23,28 @@ export const metadata: Metadata = {
 
 function AdminOverviewSkeleton() {
   return (
-    <div className="space-y-5" aria-label="Loading dashboard overview">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-        {Array.from({ length: 6 }, (_, index) => (
-          <Skeleton key={index} className="h-22 w-full" />
-        ))}
+    <div className="space-y-6" aria-label="Loading dashboard overview">
+      <div className="space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <Skeleton className="h-3.5 w-48" />
+          <Skeleton className="h-3.5 w-28" />
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+          {Array.from({ length: 6 }, (_, index) => (
+            <Skeleton key={index} className="h-24 w-full rounded-lg" />
+          ))}
+        </div>
+        <Skeleton className="h-11 w-full rounded-lg" />
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Skeleton className="h-18 w-full" />
-        <Skeleton className="h-18 w-full" />
+
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
+        <div className="xl:col-span-8">
+          <Skeleton className="h-80 w-full rounded-lg" />
+        </div>
+        <div className="xl:col-span-4">
+          <Skeleton className="h-80 w-full rounded-lg" />
+        </div>
       </div>
-      <Skeleton className="h-64 w-full" />
-      <Skeleton className="h-52 w-full" />
     </div>
   );
 }
@@ -43,70 +54,56 @@ async function AdminOverviewSection() {
   const stats = await getOrderAndOverviewStats();
 
   return (
-    <div className="space-y-5">
+    <div>
       <OrderStatsGrid stats={stats} />
 
-      <section
-        aria-label="Catalog and customer totals"
-        className="grid grid-cols-1 gap-3 sm:grid-cols-2"
-      >
-        <div className="flex items-center justify-between gap-4 rounded-md border border-[#D5D9DF] bg-background px-4 py-3">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-secondary">
-              Total Active Products
-            </p>
-            <p className="mt-1 text-xl font-semibold text-foreground tabular-nums">
-              {stats.totalProducts}
-            </p>
-          </div>
-          <Link
-            href="/admin/products"
-            className="rounded border border-border-strong bg-surface px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors duration-150 hover:bg-muted"
-          >
-            View products
-          </Link>
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
+        <div className="min-w-0 xl:col-span-8">
+          <RecentOrdersTable orders={stats.recentOrders} />
         </div>
-
-        <div className="flex items-center justify-between gap-4 rounded-md border border-[#D5D9DF] bg-background px-4 py-3">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-secondary">
-              Total Customers
-            </p>
-            <p className="mt-1 text-xl font-semibold text-foreground tabular-nums">
-              {stats.totalCustomers}
-            </p>
-          </div>
-          <span className="text-xs text-secondary">Registered USER role</span>
+        <div className="min-w-0 xl:col-span-4">
+          <LowStockTable products={stats.lowStockProducts} />
         </div>
-      </section>
-
-      <RecentOrdersTable orders={stats.recentOrders} />
-
-      <LowStockTable products={stats.lowStockProducts} />
+      </div>
     </div>
   );
 }
 
 export default function AdminDashboardPage() {
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5D9DF] pb-3">
-        <div>
-          <h1 className="text-lg font-semibold tracking-tight text-foreground">
+    <div className="space-y-6">
+      <header className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-center">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">
             Dashboard
           </h1>
-          <p className="text-xs text-secondary">
-            Store operations, revenue ledger, order pipeline, and inventory
-            alerts.
-          </p>
+          <span className="inline-flex items-center rounded-md border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-600">
+            Timezone: {APP_TIMEZONE} · COD Revenue Ledger
+          </span>
         </div>
 
-        <p className="rounded border border-[#D5D9DF] bg-background px-2.5 py-1 text-xs font-medium text-secondary">
-          Timezone: {APP_TIMEZONE}
-        </p>
-      </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/admin/orders?status=PENDING"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-900"
+          >
+            <ClipboardList
+              className="h-3.5 w-3.5 text-slate-500"
+              aria-hidden="true"
+            />
+            <span>Pending Orders</span>
+          </Link>
+          <Link
+            href="/admin/products/new"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#0F172A] px-3 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#1E293B]"
+          >
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Add Product</span>
+          </Link>
+        </div>
+      </header>
 
-      <Suspense fallback={<RevenueCardsSkeleton />}>
+      <Suspense fallback={<RevenueStripSkeleton />}>
         <RevenueCardsSection />
       </Suspense>
 

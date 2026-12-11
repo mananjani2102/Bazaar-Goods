@@ -1,6 +1,6 @@
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
-import { formatCurrency } from '@/lib/config';
 import type { SerializedProduct } from '@/types';
 
 export interface LowStockTableProps {
@@ -11,76 +11,75 @@ export function LowStockTable({ products }: LowStockTableProps) {
   return (
     <section
       aria-labelledby="low-stock-heading"
-      className="rounded-md border border-[#D5D9DF] bg-background"
+      className="overflow-hidden rounded-lg border border-slate-200 bg-white"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5D9DF] px-4 py-3">
-        <div>
+      <div className="border-b border-slate-200 px-4 py-3">
+        <div className="flex items-center justify-between gap-3">
           <h2
             id="low-stock-heading"
-            className="text-sm font-semibold text-foreground"
+            className="text-sm font-semibold text-slate-900"
           >
-            Low-Stock Products
+            Low stock (&lt;= 5)
           </h2>
-          <p className="text-xs text-secondary">
-            Active catalog items with stock of 5 or fewer units
-          </p>
+          <Link
+            href="/admin/products"
+            className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-slate-700 transition-colors duration-150 hover:text-slate-900 hover:underline"
+          >
+            <span>Manage inventory</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
-
-        <Link
-          href="/admin/products"
-          className="text-xs font-medium text-accent hover:underline"
-        >
-          Manage products
-        </Link>
+        <p className="mt-0.5 text-xs text-slate-500">
+          Active catalog items needing restock
+        </p>
       </div>
 
       {products.length === 0 ? (
-        <div className="px-4 py-6 text-xs text-secondary">
-          All active products currently have more than 5 units in stock.
+        <div className="px-4 py-6 text-xs text-slate-500">
+          All active products have healthy stock.
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-[13px]">
-            <thead className="border-b border-[#D5D9DF] bg-[#F8F9FA] text-[11px] font-semibold uppercase tracking-wider text-secondary">
+            <thead className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50 text-xs font-medium uppercase tracking-wider text-slate-500">
               <tr>
-                <th scope="col" className="px-4 py-2.5">
+                <th
+                  scope="col"
+                  className="sticky left-0 z-20 bg-slate-50 py-2.5 pl-4 pr-2.5"
+                >
                   Product
                 </th>
-                <th scope="col" className="px-4 py-2.5">
-                  Category
+                <th scope="col" className="px-2.5 py-2.5 text-right">
+                  Stock
                 </th>
-                <th scope="col" className="px-4 py-2.5 text-right">
-                  Current Stock
-                </th>
-                <th scope="col" className="px-4 py-2.5 text-right">
-                  Price
+                <th scope="col" className="py-2.5 pl-2.5 pr-4 text-right">
+                  Action
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E7EB]">
+            <tbody className="divide-y divide-slate-200">
               {products.map((product) => (
                 <tr
                   key={product.id}
-                  className="transition-colors duration-150 hover:bg-[#F8F9FA]"
+                  className="group transition-colors duration-150 hover:bg-slate-50/80"
                 >
-                  <td className="px-4 py-2.5">
+                  <td className="sticky left-0 z-10 bg-white py-2.5 pl-4 pr-2.5 group-hover:bg-slate-50">
                     <Link
                       href={`/admin/products/${product.id}/edit`}
-                      className="font-medium text-foreground hover:text-accent hover:underline"
+                      className="font-medium text-slate-900 hover:text-slate-700 hover:underline"
                     >
                       {product.name}
                     </Link>
-                    <p className="text-[11px] text-secondary">
-                      {product.brand}
-                    </p>
+                    <p className="text-xs text-slate-500">{product.category}</p>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-2.5 text-xs text-secondary">
-                    {product.category}
-                  </td>
-                  <td className="whitespace-nowrap px-4 py-2.5 text-right">
-                    {product.stock === 0 ? (
-                      <Badge variant="danger" size="sm">
-                        0 (Out of stock)
+                  <td className="whitespace-nowrap px-2.5 py-2.5 text-right">
+                    {product.stock <= 0 ? (
+                      <Badge
+                        variant="danger"
+                        size="sm"
+                        className="tabular-nums"
+                      >
+                        0 left
                       </Badge>
                     ) : (
                       <Badge
@@ -88,12 +87,19 @@ export function LowStockTable({ products }: LowStockTableProps) {
                         size="sm"
                         className="tabular-nums"
                       >
-                        {product.stock}
+                        {product.stock} left
                       </Badge>
                     )}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-2.5 text-right font-medium text-foreground tabular-nums">
-                    {formatCurrency(product.price)}
+                  <td className="whitespace-nowrap py-2.5 pl-2.5 pr-4 text-right">
+                    <Link
+                      href={`/admin/products/${product.id}/edit`}
+                      aria-label={`Restock ${product.name}`}
+                      className="inline-flex items-center gap-1 text-xs font-medium text-slate-700 transition-colors duration-150 hover:text-slate-900 hover:underline"
+                    >
+                      <span>Restock</span>
+                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                    </Link>
                   </td>
                 </tr>
               ))}
