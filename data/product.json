@@ -8,7 +8,10 @@
     "category": "Electronics",
     "subCategory": "Mobile",
     "brand": "OnePlus",
-    "images": [],
+    "images": [
+      "/images/products/elec-mob-001-nord-ce4-lite.jpg",
+      "/images/products/elec-mob-001-nord-ce4-lite-2.jpg"
+    ],
     "variants": [
       { "name": "Color", "options": ["Super Silver", "Mega Blue"] },
       { "name": "Storage", "options": ["128GB", "256GB"] }
@@ -23,7 +26,7 @@
     "category": "Electronics",
     "subCategory": "Mobile",
     "brand": "Xiaomi",
-    "images": [],
+    "images": ["/images/products/elec-mob-002-redmi-note-13.jpg"],
     "variants": [
       { "name": "Color", "options": ["Graphite Black", "Arctic White"] },
       { "name": "Storage", "options": ["128GB", "256GB"] }
@@ -38,7 +41,10 @@
     "category": "Electronics",
     "subCategory": "Mobile",
     "brand": "Spigen",
-    "images": [],
+    "images": [
+      "/images/products/elec-mob-003-magsafe-matte-case.jpg",
+      "/images/products/elec-mob-003-magsafe-matte-case-2.jpg"
+    ],
     "variants": [
       { "name": "Color", "options": ["Matte Black", "Slate Grey"] }
     ]
@@ -52,7 +58,7 @@
     "category": "Electronics",
     "subCategory": "Audio",
     "brand": "boAt",
-    "images": [],
+    "images": ["/images/products/elec-aud-001-rockerz-450-headphones.jpg"],
     "variants": [
       { "name": "Color", "options": ["Luscious Black", "Aqua Blue", "Beige"] }
     ]
@@ -66,7 +72,7 @@
     "category": "Electronics",
     "subCategory": "Audio",
     "brand": "Noise",
-    "images": [],
+    "images": ["/images/products/elec-aud-002-buds-vs104-earbuds.jpg"],
     "variants": [
       { "name": "Color", "options": ["Charcoal Black", "Mint Green", "Snow White"] }
     ]
@@ -80,7 +86,7 @@
     "category": "Electronics",
     "subCategory": "Audio",
     "brand": "boAt",
-    "images": [],
+    "images": ["/images/products/elec-aud-003-stone-650-speaker.jpg"],
     "variants": [
       { "name": "Color", "options": ["Black", "Slate Blue"] }
     ]
@@ -94,7 +100,7 @@
     "category": "Home & Kitchen",
     "subCategory": "Appliances",
     "brand": "Prestige",
-    "images": [],
+    "images": ["/images/products/home-app-001-pkoss-electric-kettle.jpg"],
     "variants": [
       { "name": "Capacity", "options": ["1.5 Litre"] }
     ]
@@ -108,7 +114,7 @@
     "category": "Home & Kitchen",
     "subCategory": "Appliances",
     "brand": "Philips",
-    "images": [],
+    "images": ["/images/products/home-app-002-mixer-grinder.jpg"],
     "variants": [
       { "name": "Color", "options": ["Black"] }
     ]
@@ -122,7 +128,7 @@
     "category": "Home & Kitchen",
     "subCategory": "Appliances",
     "brand": "Philips",
-    "images": [],
+    "images": ["/images/products/home-app-003-steam-iron.jpg"],
     "variants": [
       { "name": "Color", "options": ["White & Blue", "White & Grey"] }
     ]
@@ -136,7 +142,10 @@
     "category": "Home & Kitchen",
     "subCategory": "Cookware",
     "brand": "Prestige",
-    "images": [],
+    "images": [
+      "/images/products/home-ckw-001-granite-cookware-set.jpg",
+      "/images/products/home-ckw-001-granite-cookware-set-2.jpg"
+    ],
     "variants": [
       { "name": "Color", "options": ["Black", "Brick Red"] }
     ]
@@ -150,7 +159,7 @@
     "category": "Home & Kitchen",
     "subCategory": "Cookware",
     "brand": "Milton",
-    "images": [],
+    "images": ["/images/products/home-ckw-002-thermosteel-flask.jpg"],
     "variants": [
       { "name": "Color", "options": ["Silver", "Matte Black"] },
       { "name": "Capacity", "options": ["750ml", "1000ml"] }
@@ -165,7 +174,7 @@
     "category": "Home & Kitchen",
     "subCategory": "Cookware",
     "brand": "Borosil",
-    "images": [],
+    "images": ["/images/products/home-ckw-003-glass-mixing-bowls.jpg"],
     "variants": [
       { "name": "Set", "options": ["3 Bowls (500ml, 900ml, 1300ml)"] }
     ]
@@ -179,7 +188,10 @@
     "category": "Apparel",
     "subCategory": "Shirts",
     "brand": "Allen Solly",
-    "images": [],
+    "images": [
+      "/images/products/appr-sht-001-cotton-oxford-shirt.jpg",
+      "/images/products/appr-sht-001-cotton-oxford-shirt-2.jpg"
+    ],
     "variants": [
       { "name": "Color", "options": ["White", "Sky Blue", "Olive"] },
       { "name": "Size", "options": ["S", "M", "L", "XL"] }
@@ -194,7 +206,7 @@
     "category": "Apparel",
     "subCategory": "Shirts",
     "brand": "Fabindia",
-    "images": [],
+    "images": ["/images/products/appr-sht-002-mandarin-kurta-shirt.jpg"],
     "variants": [
       { "name": "Color", "options": ["Off White", "Charcoal", "Terracotta"] },
       { "name": "Size", "options": ["S", "M", "L", "XL"] }
@@ -209,7 +221,10 @@
     "category": "Apparel",
     "subCategory": "Shirts",
     "brand": "Allen Solly",
-    "images": [],
+    "images": [
+      "/images/products/appr-sht-003-linen-casual-shirt.jpg",
+      "/images/products/appr-sht-003-linen-casual-shirt-2.jpg"
+    ],
     "variants": [
       { "name": "Color", "options": ["Sand", "Navy"] },
       { "name": "Size", "options": ["M", "L", "XL"] }
@@ -224,7 +239,7 @@
     "category": "Apparel",
     "subCategory": "Footwear",
     "brand": "Bata",
-    "images": [],
+    "images": ["/images/products/appr-ftw-001-mesh-walking-sneakers.jpg"],
     "variants": [
       { "name": "Color", "options": ["Black", "Grey"] },
       { "name": "Size", "options": ["UK 7", "UK 8", "UK 9", "UK 10"] }
@@ -239,7 +254,7 @@
     "category": "Apparel",
     "subCategory": "Footwear",
     "brand": "Woodland",
-    "images": [],
+    "images": ["/images/products/appr-ftw-002-nubuck-laceup-boots.jpg"],
     "variants": [
       { "name": "Color", "options": ["Camel", "Olive Green"] },
       { "name": "Size", "options": ["UK 7", "UK 8", "UK 9", "UK 10"] }
@@ -254,7 +269,7 @@
     "category": "Apparel",
     "subCategory": "Footwear",
     "brand": "Bata",
-    "images": [],
+    "images": ["/images/products/appr-ftw-003-leather-derby-shoes.jpg"],
     "variants": [
       { "name": "Color", "options": ["Black", "Dark Brown"] },
       { "name": "Size", "options": ["UK 7", "UK 8", "UK 9", "UK 10"] }
@@ -269,7 +284,7 @@
     "category": "Accessories",
     "subCategory": "Bags",
     "brand": "Wildcraft",
-    "images": [],
+    "images": ["/images/products/acc-bag-001-laptop-daypack.jpg"],
     "variants": [
       { "name": "Color", "options": ["Black", "Navy Blue", "Grey"] }
     ]
@@ -283,7 +298,7 @@
     "category": "Accessories",
     "subCategory": "Bags",
     "brand": "Skybags",
-    "images": [],
+    "images": ["/images/products/acc-bag-002-casual-backpack.jpg"],
     "variants": [
       { "name": "Color", "options": ["Charcoal", "Teal"] }
     ]
@@ -297,7 +312,7 @@
     "category": "Accessories",
     "subCategory": "Bags",
     "brand": "Wildcraft",
-    "images": [],
+    "images": ["/images/products/acc-bag-003-canvas-duffel-bag.jpg"],
     "variants": [
       { "name": "Color", "options": ["Khaki", "Black"] }
     ]
@@ -311,7 +326,7 @@
     "category": "Accessories",
     "subCategory": "Watches",
     "brand": "Titan",
-    "images": [],
+    "images": ["/images/products/acc-wat-001-steel-analog-watch.jpg"],
     "variants": [
       { "name": "Color", "options": ["Silver Dial", "Black Dial"] }
     ]
@@ -325,7 +340,7 @@
     "category": "Accessories",
     "subCategory": "Watches",
     "brand": "Fastrack",
-    "images": [],
+    "images": ["/images/products/acc-wat-002-silicone-analog-watch.jpg"],
     "variants": [
       { "name": "Color", "options": ["Black", "Olive"] }
     ]
@@ -339,7 +354,7 @@
     "category": "Accessories",
     "subCategory": "Watches",
     "brand": "Titan",
-    "images": [],
+    "images": ["/images/products/acc-wat-003-leather-analog-watch.jpg"],
     "variants": [
       { "name": "Color", "options": ["Brown Strap", "Black Strap"] }
     ]

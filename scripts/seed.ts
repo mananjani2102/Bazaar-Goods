@@ -69,7 +69,6 @@ async function seed(): Promise<void> {
           name: item.name,
           description: item.description,
           price: item.price,
-          stock: item.stock,
           category: item.category,
           subCategory: item.subCategory,
           brand: item.brand,
@@ -77,6 +76,7 @@ async function seed(): Promise<void> {
           variants: Array.isArray(item.variants) ? item.variants : [],
         },
         $setOnInsert: {
+          stock: item.stock,
           rating: 0,
           numReviews: 0,
           isActive: true,
@@ -87,7 +87,7 @@ async function seed(): Promise<void> {
 
     if (result.upsertedCount > 0) {
       insertedProducts += 1;
-    } else if (result.matchedCount > 0) {
+    } else if (result.modifiedCount > 0) {
       updatedProducts += 1;
     }
   }
