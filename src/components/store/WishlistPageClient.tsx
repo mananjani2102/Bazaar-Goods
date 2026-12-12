@@ -466,17 +466,19 @@ export function WishlistPageClient() {
                       bordered={false}
                       reserveTopRight
                       reserveTopLeft={hasScarcityBadge}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 320px"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
                     />
                   </Link>
 
                   {isOutOfStock ? (
-                    <span className="pointer-events-none absolute left-2.5 top-2.5 z-10 inline-flex items-center rounded border border-[#F0C4C6] bg-[#FCEEEE]/95 px-2 py-0.5 text-[11px] font-semibold leading-4 text-[#9B2226] tabular-nums">
-                      Out of stock
+                    <span className="pointer-events-none absolute left-2.5 top-2.5 z-10 inline-flex items-center gap-1.5 rounded border border-[#E6E3DB] bg-white/95 px-2 py-0.5 text-[11px] font-semibold leading-4 text-[#9B2226] shadow-[0_1px_2px_rgba(21,21,19,0.08)] tabular-nums">
+                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#9B2226]" />
+                      <span>Out of stock</span>
                     </span>
                   ) : isLowStock ? (
-                    <span className="pointer-events-none absolute left-2.5 top-2.5 z-10 inline-flex items-center rounded border border-[#EED8A8] bg-[#FDF6E8]/95 px-2 py-0.5 text-[11px] font-semibold leading-4 text-[#8A5209] tabular-nums">
-                      Only {product.stock} left
+                    <span className="pointer-events-none absolute left-2.5 top-2.5 z-10 inline-flex items-center gap-1.5 rounded border border-[#E6E3DB] bg-white/95 px-2 py-0.5 text-[11px] font-semibold leading-4 text-[#8A5209] shadow-[0_1px_2px_rgba(21,21,19,0.08)] tabular-nums">
+                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#9A5B0C]" />
+                      <span>Only {product.stock} left</span>
                     </span>
                   ) : null}
 
@@ -484,7 +486,7 @@ export function WishlistPageClient() {
                     type="button"
                     onClick={() => removeItem(product.id)}
                     aria-label={`Remove ${product.name} from wishlist`}
-                    className="absolute right-2.5 top-2.5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#E6E3DB] bg-white/95 text-[#55534C] transition-colors duration-150 hover:border-[#9B2226] hover:bg-[#FCEEEE] hover:text-[#9B2226] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332] sm:h-8 sm:w-8"
+                    className="absolute right-2.5 top-2.5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#E6E3DB] bg-white/95 text-[#55534C] shadow-[0_1px_2px_rgba(21,21,19,0.08)] transition-colors duration-150 hover:border-[#9B2226] hover:bg-[#FCEEEE] hover:text-[#9B2226] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332] sm:h-8 sm:w-8"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>

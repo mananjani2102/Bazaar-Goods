@@ -18,6 +18,8 @@ export interface ProductImageProps {
   reserveTopRight?: boolean;
   reserveTopLeft?: boolean;
   bordered?: boolean;
+  hoverZoom?: boolean;
+  imageClassName?: string;
 }
 
 function resolveValidImageSrc(
@@ -53,11 +55,16 @@ export function ProductImage({
   reserveTopRight = false,
   reserveTopLeft = false,
   bordered = true,
+  hoverZoom = true,
+  imageClassName,
 }: ProductImageProps) {
   const resolvedSrc = resolveValidImageSrc(src, images);
   const [failedSrc, setFailedSrc] = React.useState<string | null>(null);
 
   const showPlaceholder = !resolvedSrc || failedSrc === resolvedSrc;
+  const isExternalUrl =
+    Boolean(resolvedSrc) &&
+    (resolvedSrc!.startsWith('http://') || resolvedSrc!.startsWith('https://'));
   const trimmedBrand = brand?.trim() || '';
   const trimmedCategory = category?.trim() || '';
   const microLabel = trimmedBrand || trimmedCategory || 'Catalog';
@@ -139,10 +146,16 @@ export function ProductImage({
           src={resolvedSrc}
           alt={alt || name}
           fill
-          unoptimized
+          unoptimized={isExternalUrl}
           sizes={sizes}
           priority={priority}
-          className="object-cover transition-transform duration-200 ease-[var(--ease-ui)] group-hover:scale-[1.03]"
+          className={cn(
+            'object-cover object-center',
+            hoverZoom
+              ? 'transition-transform duration-200 ease-[var(--ease-ui)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100'
+              : undefined,
+            imageClassName
+          )}
           onError={() => setFailedSrc(resolvedSrc)}
         />
       )}

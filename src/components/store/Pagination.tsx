@@ -8,6 +8,7 @@ export interface PaginationProps {
   basePath: string;
   searchParams?: Record<string, string | undefined>;
   className?: string;
+  attached?: boolean;
 }
 
 function buildPageHref(
@@ -63,6 +64,7 @@ export function Pagination({
   basePath,
   searchParams,
   className,
+  attached = false,
 }: PaginationProps) {
   if (totalPages <= 1) {
     return null;
@@ -76,7 +78,9 @@ export function Pagination({
     <nav
       aria-label="Pagination"
       className={cn(
-        'mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6',
+        attached
+          ? 'flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/70 px-4 py-3'
+          : 'mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6',
         className
       )}
     >
