@@ -125,7 +125,7 @@ function ConfirmDialogContent({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#151513]/50 p-4 transition-opacity duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#151513]/50 p-4 text-left whitespace-normal transition-opacity duration-150"
       onClick={(event) => {
         if (event.target === event.currentTarget && !loading) {
           onClose();
@@ -138,20 +138,20 @@ function ConfirmDialogContent({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
-        className="w-full max-w-md rounded-lg border border-border bg-background p-6 shadow-[var(--shadow-popover)]"
+        className="w-full max-w-md rounded-lg border border-border bg-background p-6 text-left whitespace-normal shadow-[var(--shadow-popover)]"
       >
         <div className="flex items-start justify-between gap-4">
-          <div>
+          <div className="min-w-0 flex-1">
             <h2
               id={titleId}
-              className="text-base font-semibold tracking-[-0.015em] text-foreground"
+              className="break-words text-base font-semibold tracking-[-0.015em] text-foreground"
             >
               {title}
             </h2>
             {description ? (
               <p
                 id={descriptionId}
-                className="mt-1.5 text-sm leading-5 text-secondary"
+                className="mt-1.5 break-words text-sm leading-5 text-secondary"
               >
                 {description}
               </p>

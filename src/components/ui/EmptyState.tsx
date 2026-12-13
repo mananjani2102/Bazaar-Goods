@@ -9,7 +9,7 @@ export interface EmptyStateProps {
   action?: React.ReactNode;
   className?: string;
   iconClassName?: string;
-  surface?: 'subtle' | 'white';
+  surface?: 'subtle' | 'white' | 'borderless';
   iconSurface?: 'default' | 'subtle';
 }
 
@@ -26,10 +26,12 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-lg border px-6 py-12 text-center',
-        surface === 'white'
-          ? 'border-[#E6E3DB] bg-white'
-          : 'border-border bg-surface',
+        'flex flex-col items-center justify-center px-6 py-12 text-center',
+        surface === 'borderless'
+          ? 'bg-white'
+          : surface === 'white'
+            ? 'rounded-lg border border-[#E6E3DB] bg-white'
+            : 'rounded-lg border border-border bg-surface',
         className
       )}
     >

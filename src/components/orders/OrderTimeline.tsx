@@ -6,6 +6,7 @@ import type { OrderStatus, OrderStatusHistoryEntry } from '@/types';
 export interface OrderTimelineProps {
   statusHistory: OrderStatusHistoryEntry[];
   showActorName?: boolean;
+  tone?: 'storefront' | 'admin';
 }
 
 const STATUS_DOT_STYLES: Record<
@@ -69,7 +70,9 @@ function formatActorLabel(
 export function OrderTimeline({
   statusHistory,
   showActorName = false,
+  tone = 'storefront',
 }: OrderTimelineProps) {
+  const isAdminTone = tone === 'admin';
   const orderedHistory = [...statusHistory].sort((a, b) => {
     const timeA = new Date(a.changedAt).getTime();
     const timeB = new Date(b.changedAt).getTime();
@@ -81,7 +84,7 @@ export function OrderTimeline({
 
   if (orderedHistory.length === 0) {
     return (
-      <p className="text-sm text-[#55534C]">
+      <p className={cn('text-sm', isAdminTone ? 'text-slate-600' : 'text-[#55534C]')}>
         No status updates have been recorded yet.
       </p>
     );
@@ -108,7 +111,10 @@ export function OrderTimeline({
             {!isLast ? (
               <span
                 aria-hidden="true"
-                className="absolute top-[22px] -bottom-0.5 left-[9.5px] w-px bg-[#E6E3DB]"
+                className={cn(
+                  'absolute top-[22px] -bottom-0.5 left-[9.5px] w-px',
+                  isAdminTone ? 'bg-slate-200' : 'bg-[#E6E3DB]'
+                )}
               />
             ) : null}
 
@@ -130,15 +136,24 @@ export function OrderTimeline({
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-semibold text-[#151513]">
+                  <span
+                    className={cn(
+                      'text-sm font-semibold',
+                      isAdminTone ? 'text-slate-900' : 'text-[#151513]'
+                    )}
+                  >
                     {meta.label}
                   </span>
                   <span
                     className={cn(
                       'inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-medium leading-4',
-                      entry.role === 'ADMIN'
-                        ? 'border-[#C4DDD0] bg-[#EAF3EE] text-[#1B4332]'
-                        : 'border-[#E6E3DB] bg-[#FAF9F6] text-[#55534C]'
+                      isAdminTone
+                        ? entry.role === 'ADMIN'
+                          ? 'border-slate-300 bg-slate-100 text-slate-800'
+                          : 'border-slate-200 bg-white text-slate-600'
+                        : entry.role === 'ADMIN'
+                          ? 'border-[#C4DDD0] bg-[#EAF3EE] text-[#1B4332]'
+                          : 'border-[#E6E3DB] bg-[#FAF9F6] text-[#55534C]'
                     )}
                   >
                     {actorLabel}
@@ -147,14 +162,24 @@ export function OrderTimeline({
 
                 <time
                   dateTime={entry.changedAt}
-                  className="text-xs text-[#55534C] tabular-nums"
+                  className={cn(
+                    'text-xs tabular-nums',
+                    isAdminTone ? 'text-slate-500' : 'text-[#55534C]'
+                  )}
                 >
                   {formatDateTime(entry.changedAt)}
                 </time>
               </div>
 
               {noteText ? (
-                <p className="mt-2 border-l-2 border-[#CFCBC0] bg-[#FAF9F6] px-3 py-2 text-xs leading-5 text-[#55534C]">
+                <p
+                  className={cn(
+                    'mt-2 border-l-2 px-3 py-2 text-xs leading-5',
+                    isAdminTone
+                      ? 'rounded-r border-slate-300 bg-slate-50 text-slate-700'
+                      : 'border-[#CFCBC0] bg-[#FAF9F6] text-[#55534C]'
+                  )}
+                >
                   {noteText}
                 </p>
               ) : null}
