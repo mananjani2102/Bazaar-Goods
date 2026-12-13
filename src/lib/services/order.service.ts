@@ -405,6 +405,38 @@ export async function listAdminOrders(
   };
 }
 
+export interface OrderRevenueEntrySummary {
+  id: string;
+  type: RevenueEntryType;
+  amount: number;
+  createdAt: string;
+}
+
+/**
+ * Fetches recorded revenue ledger entries (SALE / REFUND) for a single order.
+ */
+export async function getOrderRevenueEntries(
+  orderId: string
+): Promise<OrderRevenueEntrySummary[]> {
+  if (!isValidObjectId(orderId)) {
+    return [];
+  }
+
+  await connectToDatabase();
+
+  const docs = await RevenueEntry.find({ order: orderId })
+    .sort({ createdAt: 1, _id: 1 })
+    .select('type amount createdAt')
+    .lean();
+
+  return docs.map((doc) => ({
+    id: String(doc._id),
+    type: doc.type,
+    amount: doc.amount,
+    createdAt: toIsoString(doc.createdAt),
+  }));
+}
+
 /**
  * Fetches a single order by ID, enforcing owner-only access for non-admin users.
  * Throws NotFoundError when missing or owned by another user so order IDs cannot be probed.

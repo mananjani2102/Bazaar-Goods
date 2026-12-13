@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ClipboardList } from 'lucide-react';
+import { ArrowRight, ClipboardList } from 'lucide-react';
 import { AccessDenied } from '@/components/auth/AccessDenied';
 import { AdminOrderFilters } from '@/components/admin/AdminOrderFilters';
 import { OrderStatusBadge } from '@/components/orders/OrderStatusBadge';
@@ -134,17 +134,27 @@ function countOrderItems(items: SerializedOrder['items']): number {
 function AdminOrdersSkeleton() {
   return (
     <div className="space-y-4" aria-label="Loading orders table">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5D9DF] pb-3">
-        <Skeleton className="h-6 w-40" />
-        <Skeleton className="h-5 w-32" />
+      <div className="flex flex-col justify-between gap-3 pb-4 sm:flex-row sm:items-center">
+        <div className="flex items-center gap-2.5">
+          <Skeleton className="h-7 w-24" />
+          <Skeleton className="h-5 w-20" />
+        </div>
+        <Skeleton className="h-8 w-36" />
       </div>
-      <Skeleton className="h-24 w-full" />
-      <div className="space-y-2 rounded-md border border-[#D5D9DF] bg-background p-4">
-        <Skeleton className="h-8 w-full" />
-        <Skeleton className="h-10 w-full" />
-        <Skeleton className="h-10 w-full" />
-        <Skeleton className="h-10 w-full" />
-        <Skeleton className="h-10 w-full" />
+      <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+        <div className="border-b border-slate-200 px-4 py-3">
+          <Skeleton className="h-5 w-full" />
+        </div>
+        <div className="border-b border-slate-200 bg-slate-50/70 px-4 py-3">
+          <Skeleton className="h-9 w-full sm:max-w-md" />
+        </div>
+        <div className="space-y-2 p-4">
+          <Skeleton className="h-9 w-full" />
+          <Skeleton className="h-11 w-full" />
+          <Skeleton className="h-11 w-full" />
+          <Skeleton className="h-11 w-full" />
+          <Skeleton className="h-11 w-full" />
+        </div>
       </div>
     </div>
   );
@@ -179,155 +189,181 @@ async function AdminOrdersContent({
   const endCount = Math.min(result.page * result.limit, result.total);
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5D9DF] pb-3">
-        <div>
-          <h1 className="text-lg font-semibold tracking-tight text-foreground">
+    <div>
+      <header className="flex flex-col justify-between gap-3 pb-4 sm:flex-row sm:items-center">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">
             Orders
           </h1>
-          <p className="text-xs text-secondary">
+          <span className="inline-flex items-center rounded-md border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-700 tabular-nums">
+            {result.total} {result.total === 1 ? 'order' : 'orders'}
+          </span>
+          <span className="text-xs text-slate-500 tabular-nums">
             {result.total === 0
-              ? `No orders in ${statusInfo.headingLabel}${search ? ` matching "${search}"` : ''}.`
-              : `Showing ${startCount} to ${endCount} of ${result.total} ${result.total === 1 ? 'order' : 'orders'} (${statusInfo.headingLabel}).`}
-          </p>
+              ? `${statusInfo.headingLabel}${search ? ` matching "${search}"` : ''}`
+              : `Showing ${startCount} to ${endCount} in ${statusInfo.headingLabel}`}
+          </span>
         </div>
 
         <Link
           href="/admin"
-          className="rounded border border-[#D5D9DF] bg-background px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors duration-150 hover:bg-surface"
+          className="inline-flex h-8 shrink-0 items-center self-start rounded-md border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-900 sm:self-auto"
         >
           Back to Dashboard
         </Link>
-      </div>
+      </header>
 
-      <AdminOrderFilters
-        key={search}
-        activeTab={statusInfo.activeTab}
-        preservedStatusParam={statusInfo.preservedStatusParam}
-        currentSearch={search}
-      />
-
-      {result.items.length === 0 ? (
-        <EmptyState
-          icon={<ClipboardList className="h-5 w-5" />}
-          title={
-            search
-              ? 'No matching orders found'
-              : `No ${statusInfo.headingLabel.toLowerCase()} orders`
-          }
-          description={
-            search
-              ? `No orders matched "${search}" in the ${statusInfo.headingLabel} view.`
-              : `There are currently no orders with ${statusInfo.headingLabel} status.`
-          }
-          action={
-            statusInfo.activeTab !== 'ALL' || search ? (
-              <Link
-                href="/admin/orders?status=ALL"
-                className="inline-flex h-9 items-center rounded border border-[#D5D9DF] bg-background px-3 text-xs font-medium text-foreground transition-colors duration-150 hover:bg-surface"
-              >
-                View All Orders
-              </Link>
-            ) : undefined
-          }
-          className="rounded-md border-[#D5D9DF] bg-background py-10"
+      <section
+        aria-label="Order queue"
+        className="overflow-hidden rounded-lg border border-slate-200 bg-white"
+      >
+        <AdminOrderFilters
+          key={search}
+          activeTab={statusInfo.activeTab}
+          preservedStatusParam={statusInfo.preservedStatusParam}
+          currentSearch={search}
         />
-      ) : (
-        <div className="space-y-4">
-          <div className="overflow-x-auto rounded-md border border-[#D5D9DF] bg-background">
-            <table className="w-full border-collapse text-left text-[13px]">
-              <thead className="border-b border-[#D5D9DF] bg-[#F8F9FA] text-[11px] font-semibold uppercase tracking-wider text-secondary">
-                <tr>
-                  <th scope="col" className="px-4 py-2.5">
-                    Order Number
-                  </th>
-                  <th scope="col" className="px-4 py-2.5">
-                    Customer
-                  </th>
-                  <th scope="col" className="px-4 py-2.5">
-                    Date
-                  </th>
-                  <th scope="col" className="px-4 py-2.5 text-right">
-                    Items
-                  </th>
-                  <th scope="col" className="px-4 py-2.5 text-right">
-                    Total
-                  </th>
-                  <th scope="col" className="px-4 py-2.5">
-                    Status
-                  </th>
-                  <th scope="col" className="px-4 py-2.5 text-right">
-                    Action
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E5E7EB]">
-                {result.items.map((order) => {
-                  const customer = getCustomerDisplay(order.user);
-                  const itemCount = countOrderItems(order.items);
 
-                  return (
-                    <tr
-                      key={order.id}
-                      className="transition-colors duration-150 hover:bg-[#F8F9FA]"
-                    >
-                      <td className="whitespace-nowrap px-4 py-2.5">
-                        <Link
-                          href={`/admin/orders/${order.id}`}
-                          className="font-mono text-xs font-semibold text-foreground hover:text-accent hover:underline"
-                        >
-                          {order.orderNumber}
-                        </Link>
-                      </td>
-                      <td className="px-4 py-2.5">
-                        <p className="font-medium text-foreground">
-                          {customer.name}
-                        </p>
-                        {customer.email ? (
-                          <p className="text-[11px] text-secondary">
-                            {customer.email}
-                          </p>
-                        ) : null}
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-2.5 text-xs text-secondary tabular-nums">
-                        {formatDateTime(order.createdAt)}
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-2.5 text-right text-foreground tabular-nums">
-                        {itemCount}
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-2.5 text-right font-semibold text-foreground tabular-nums">
-                        {formatCurrency(order.total)}
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-2.5">
-                        <OrderStatusBadge status={order.status} size="sm" />
-                      </td>
-                      <td className="whitespace-nowrap px-4 py-2.5 text-right">
-                        <Link
-                          href={`/admin/orders/${order.id}`}
-                          className="inline-flex h-7 items-center rounded border border-[#D5D9DF] bg-background px-2.5 text-xs font-medium text-foreground transition-colors duration-150 hover:bg-surface"
-                        >
-                          Manage
-                        </Link>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          <Pagination
-            page={result.page}
-            totalPages={result.totalPages}
-            basePath="/admin/orders"
-            searchParams={{
-              status: statusInfo.preservedStatusParam,
-              ...(search ? { search } : {}),
-            }}
-            className="border-[#D5D9DF] pt-4"
+        {result.items.length === 0 ? (
+          <EmptyState
+            surface="borderless"
+            icon={<ClipboardList className="h-5 w-5" />}
+            iconClassName="border-slate-200 bg-slate-50 text-slate-500 shadow-none"
+            title={
+              search
+                ? 'No matching orders found'
+                : `No ${statusInfo.headingLabel.toLowerCase()} orders`
+            }
+            description={
+              search
+                ? `No orders matched "${search}" in the ${statusInfo.headingLabel} view.`
+                : `There are currently no orders with ${statusInfo.headingLabel} status.`
+            }
+            action={
+              statusInfo.activeTab !== 'ALL' || search ? (
+                <Link
+                  href="/admin/orders?status=ALL"
+                  className="inline-flex h-9 items-center rounded-md border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-900"
+                >
+                  View All Orders
+                </Link>
+              ) : undefined
+            }
+            className="py-12"
           />
-        </div>
-      )}
+        ) : (
+          <div>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left text-[13px]">
+                <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <tr>
+                    <th scope="col" className="whitespace-nowrap px-4 py-2.5">
+                      Order #
+                    </th>
+                    <th scope="col" className="px-4 py-2.5">
+                      Customer
+                    </th>
+                    <th scope="col" className="whitespace-nowrap px-4 py-2.5">
+                      Placed
+                    </th>
+                    <th
+                      scope="col"
+                      className="whitespace-nowrap px-4 py-2.5 text-right"
+                    >
+                      Items
+                    </th>
+                    <th
+                      scope="col"
+                      className="whitespace-nowrap px-4 py-2.5 text-right"
+                    >
+                      Total
+                    </th>
+                    <th scope="col" className="whitespace-nowrap px-4 py-2.5">
+                      Status
+                    </th>
+                    <th
+                      scope="col"
+                      className="whitespace-nowrap px-4 py-2.5 text-right"
+                    >
+                      Action
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {result.items.map((order) => {
+                    const customer = getCustomerDisplay(order.user);
+                    const itemCount = countOrderItems(order.items);
+
+                    return (
+                      <tr
+                        key={order.id}
+                        className="transition-colors duration-150 even:bg-slate-50/40 hover:bg-slate-50"
+                      >
+                        <td className="whitespace-nowrap px-4 py-3">
+                          <Link
+                            href={`/admin/orders/${order.id}`}
+                            className="font-mono text-xs font-semibold text-slate-900 hover:underline"
+                          >
+                            {order.orderNumber}
+                          </Link>
+                        </td>
+                        <td className="max-w-[220px] px-4 py-3">
+                          <p className="truncate font-medium text-slate-900">
+                            {customer.name}
+                          </p>
+                          {customer.email ? (
+                            <p
+                              title={customer.email}
+                              className="truncate text-xs text-slate-500"
+                            >
+                              {customer.email}
+                            </p>
+                          ) : null}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-600 tabular-nums">
+                          {formatDateTime(order.createdAt)}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-right text-slate-700 tabular-nums">
+                          {itemCount}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-right font-medium text-slate-900 tabular-nums">
+                          {formatCurrency(order.total)}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3">
+                          <OrderStatusBadge status={order.status} size="sm" />
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-right">
+                          <Link
+                            href={`/admin/orders/${order.id}`}
+                            className="inline-flex h-7 items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors duration-150 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
+                          >
+                            <span>Manage</span>
+                            <ArrowRight
+                              className="h-3 w-3 text-slate-500"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            <Pagination
+              attached
+              page={result.page}
+              totalPages={result.totalPages}
+              basePath="/admin/orders"
+              searchParams={{
+                status: statusInfo.preservedStatusParam,
+                ...(search ? { search } : {}),
+              }}
+            />
+          </div>
+        )}
+      </section>
     </div>
   );
 }
