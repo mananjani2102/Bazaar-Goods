@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { AlertCircle } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 export default function AccountError({
@@ -21,30 +21,38 @@ export default function AccountError({
   }
 
   return (
-    <div className="rounded-lg border border-border bg-surface p-8 text-center">
-      <div
-        className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-md border border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]"
-        aria-hidden="true"
-      >
-        <AlertCircle className="h-5 w-5" />
-      </div>
-      <h2 className="text-lg font-semibold text-foreground">
-        Unable to load account section
-      </h2>
-      <p className="mx-auto mt-1.5 max-w-md text-sm text-secondary">
-        An unexpected error occurred while loading your account information.
-        Please try again.
-      </p>
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-        <Button type="button" variant="primary" size="md" onClick={handleTryAgain}>
-          Try again
-        </Button>
-        <Link
-          href="/"
-          className="inline-flex h-10 items-center rounded-md border border-border-strong bg-background px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-muted"
+    <div className="px-4">
+      <div className="mx-auto my-12 max-w-md rounded-lg border border-[#E6E3DB] bg-white p-6 text-center shadow-[var(--shadow-card)]">
+        <div
+          className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-md border border-[#EED8A8] bg-[#FDF6E8] text-[#8A5209]"
+          aria-hidden="true"
         >
-          Return to Store
-        </Link>
+          <AlertTriangle className="h-5 w-5" />
+        </div>
+        <h1 className="text-lg font-semibold tracking-tight text-[#151513]">
+          Something went wrong
+        </h1>
+        <p className="mt-2 text-sm leading-6 text-[#55534C]">
+          We could not load your account details right now. Please try again or
+          return to the catalog.
+        </p>
+        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+          <Button
+            type="button"
+            variant="primary"
+            size="md"
+            onClick={handleTryAgain}
+            className="h-11 sm:h-10"
+          >
+            Try again
+          </Button>
+          <Link
+            href="/products"
+            className="inline-flex h-11 items-center justify-center rounded-md border border-[#CFCBC0] bg-white px-4 text-sm font-medium text-[#151513] transition-colors duration-150 hover:bg-[#F3F1EC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332] sm:h-10"
+          >
+            Return to Products
+          </Link>
+        </div>
       </div>
     </div>
   );

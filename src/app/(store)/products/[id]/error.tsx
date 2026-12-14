@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { AlertCircle } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 export default function ProductDetailError({
@@ -21,35 +21,36 @@ export default function ProductDetailError({
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="rounded-lg border border-[#E6E3DB] bg-white p-8 text-center">
+    <div className="px-4">
+      <div className="mx-auto my-12 max-w-md rounded-lg border border-[#E6E3DB] bg-white p-6 text-center shadow-[var(--shadow-card)]">
         <div
-          className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-md border border-[#F0C4C6] bg-[#FCEEEE] text-[#9B2226]"
+          className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-md border border-[#EED8A8] bg-[#FDF6E8] text-[#8A5209]"
           aria-hidden="true"
         >
-          <AlertCircle className="h-5 w-5" />
+          <AlertTriangle className="h-5 w-5" />
         </div>
-        <h2 className="text-lg font-semibold text-[#151513]">
-          Unable to load product details
-        </h2>
-        <p className="mx-auto mt-1.5 max-w-md text-sm text-[#55534C]">
-          Something went wrong while fetching this product. Please try again or
-          browse all products.
+        <h1 className="text-lg font-semibold tracking-tight text-[#151513]">
+          Something went wrong
+        </h1>
+        <p className="mt-2 text-sm leading-6 text-[#55534C]">
+          We could not load this product right now. Please try again or return
+          to the catalog.
         </p>
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
           <Button
             type="button"
             variant="primary"
             size="md"
             onClick={handleTryAgain}
+            className="h-11 sm:h-10"
           >
             Try again
           </Button>
           <Link
             href="/products"
-            className="inline-flex h-10 items-center rounded-md border border-[#CFCBC0] bg-white px-4 text-sm font-medium text-[#151513] transition-colors duration-150 hover:bg-[#F3F1EC]"
+            className="inline-flex h-11 items-center justify-center rounded-md border border-[#CFCBC0] bg-white px-4 text-sm font-medium text-[#151513] transition-colors duration-150 hover:bg-[#F3F1EC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332] sm:h-10"
           >
-            Browse products
+            Return to Products
           </Link>
         </div>
       </div>
