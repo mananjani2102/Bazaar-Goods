@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { Trash2 } from 'lucide-react';
 import { deleteProductAction } from '@/actions/product.actions';
 import { emitAdminProductFeedback } from '@/components/admin/AdminProductFilters';
-import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 export interface DeleteProductButtonProps {
@@ -59,18 +58,16 @@ export function DeleteProductButton({
 
   return (
     <>
-      <Button
+      <button
         type="button"
-        variant="outline"
-        size="sm"
         disabled={isBusy}
         onClick={() => setOpen(true)}
         aria-label={`Delete ${productName}`}
-        className="h-7 border-[#FECACA] px-2.5 text-xs text-[#B91C1C] hover:bg-[#FEF2F2] active:bg-[#FEE2E2]"
+        title={`Delete ${productName}`}
+        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 transition-colors duration-150 hover:border-[#F0C4C6] hover:bg-[#FCEEEE] hover:text-[#9B2226] active:bg-[#FEE2E2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
       >
         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>Delete</span>
-      </Button>
+      </button>
 
       <ConfirmDialog
         open={open}
