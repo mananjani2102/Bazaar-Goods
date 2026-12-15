@@ -3,36 +3,38 @@ import { PackageX } from 'lucide-react';
 
 export default function AdminOrderNotFound() {
   return (
-    <div className="rounded-md border border-[#D5D9DF] bg-background px-6 py-14 text-center">
-      <div
-        className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-md border border-[#D5D9DF] bg-[#F8F9FA] text-secondary"
-        aria-hidden="true"
-      >
-        <PackageX className="h-5 w-5" />
-      </div>
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-accent">
-        404
-      </p>
-      <h1 className="mt-1.5 text-lg font-semibold tracking-tight text-foreground">
-        Order not found
-      </h1>
-      <p className="mx-auto mt-1.5 max-w-md text-xs text-secondary">
-        No order exists with that identifier. It may have an invalid ID or may
-        not exist in the database.
-      </p>
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-        <Link
-          href="/admin/orders"
-          className="inline-flex h-8 items-center rounded bg-[#181B20] px-3 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#2C313B]"
+    <div className="px-4 py-8">
+      <div className="mx-auto w-full max-w-md rounded-lg border border-slate-200 bg-white p-6 text-center shadow-[var(--shadow-card)] sm:p-8">
+        <div
+          className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-slate-500"
+          aria-hidden="true"
         >
-          Back to Orders
-        </Link>
-        <Link
-          href="/admin"
-          className="inline-flex h-8 items-center rounded border border-[#D5D9DF] bg-background px-3 text-xs font-medium text-foreground transition-colors duration-150 hover:bg-surface"
-        >
-          Admin Dashboard
-        </Link>
+          <PackageX className="h-5 w-5" />
+        </div>
+        <p className="font-mono text-xs uppercase tracking-widest text-slate-500">
+          404
+        </p>
+        <h1 className="mt-2 text-lg font-semibold tracking-tight text-slate-900">
+          Order not found
+        </h1>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          No order matches that identifier. Check the order ID or return to the
+          order queue.
+        </p>
+        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+          <Link
+            href="/admin/orders"
+            className="inline-flex h-10 items-center justify-center rounded-md bg-[#0F172A] px-4 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#1E293B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 sm:h-9"
+          >
+            Back to Admin Orders
+          </Link>
+          <Link
+            href="/admin"
+            className="inline-flex h-10 items-center justify-center rounded-md border border-slate-300 bg-white px-4 text-xs font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 sm:h-9"
+          >
+            Back to Dashboard
+          </Link>
+        </div>
       </div>
     </div>
   );

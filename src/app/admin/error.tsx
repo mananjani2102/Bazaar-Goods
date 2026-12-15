@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { AlertCircle } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 export default function AdminError({
@@ -21,36 +21,38 @@ export default function AdminError({
   }
 
   return (
-    <div className="rounded-lg border border-border bg-background p-6 text-center">
-      <div
-        className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-md border border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]"
-        aria-hidden="true"
-      >
-        <AlertCircle className="h-5 w-5" />
-      </div>
-      <h2 className="text-base font-semibold text-foreground">
-        Unable to load admin view
-      </h2>
-      <p className="mx-auto mt-1 max-w-md text-xs text-secondary">
-        Something went wrong while loading this admin section. Retry the
-        request or return to the store.
-      </p>
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-        <Button type="button" variant="primary" size="sm" onClick={handleTryAgain}>
-          Try again
-        </Button>
-        <Link
-          href="/admin"
-          className="inline-flex h-8 items-center rounded-md border border-border-strong bg-background px-3 text-xs font-medium text-foreground transition-colors duration-150 hover:bg-surface"
+    <div className="px-4">
+      <div className="mx-auto my-12 max-w-md rounded-lg border border-slate-200 bg-white p-6 text-center shadow-[var(--shadow-card)]">
+        <div
+          className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-md border border-[#EED8A8] bg-[#FDF6E8] text-[#8A5209]"
+          aria-hidden="true"
         >
-          Admin Home
-        </Link>
-        <Link
-          href="/"
-          className="inline-flex h-8 items-center rounded-md border border-border-strong bg-background px-3 text-xs font-medium text-foreground transition-colors duration-150 hover:bg-surface"
-        >
-          Storefront
-        </Link>
+          <AlertTriangle className="h-5 w-5" />
+        </div>
+        <h1 className="text-lg font-semibold tracking-tight text-slate-900">
+          Something went wrong
+        </h1>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          We could not load this admin view right now. Please try again or
+          return to the dashboard.
+        </p>
+        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+          <Button
+            type="button"
+            variant="primary"
+            size="md"
+            onClick={handleTryAgain}
+            className="h-10 sm:h-9"
+          >
+            Try again
+          </Button>
+          <Link
+            href="/admin"
+            className="inline-flex h-10 items-center justify-center rounded-md border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 sm:h-9"
+          >
+            Back to Dashboard
+          </Link>
+        </div>
       </div>
     </div>
   );
