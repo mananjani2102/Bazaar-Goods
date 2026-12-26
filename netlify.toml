@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # These variables hold non-secret values (a public URL and the seed admin's
+  # display name/email) that legitimately appear in docs and source code, so
+  # they are excluded from Netlify's secrets scanning.
+  SECRETS_SCAN_OMIT_KEYS = "AUTH_URL,SEED_ADMIN_NAME,SEED_ADMIN_EMAIL"
